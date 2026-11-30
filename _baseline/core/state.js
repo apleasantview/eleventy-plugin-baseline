@@ -57,6 +57,7 @@
 // browser after the largest candidate under the viewport. The number itself is
 // inherited and unexamined; nothing should present it as a considered default.
 import { DEFAULT_SOURCES } from './dates/resolve.js';
+import { isUsableTimeZone } from './schema.js';
 import { resolveSiteUrl } from './utils/site-url.js';
 
 const IMAGE_WIDTHS = [320, 640, 960, 1280, 1920];
@@ -66,18 +67,32 @@ const IMAGE_SIZES = '(max-width: 768px) 100vw, 768px';
 /**
  * Canonicalise a time zone, so `utc`, `GMT` and `Etc/UTC` all become `UTC` and
  * output is stable however it was typed. Unusable values fall back to UTC; the
- * schema is what reports them.
+ * schema is what reports them. Same check as the schema, so a fixed offset it
+ * refuses is not then used anyway because `Intl` takes it.
  *
  * @param {unknown} zone
  * @returns {string}
  */
 function resolveTimeZone(zone) {
-	if (typeof zone !== 'string' || !zone.trim()) return 'UTC';
+	if (typeof zone !== 'string' || !zone.trim() || !isUsableTimeZone(zone)) return 'UTC';
 	try {
 		return new Intl.DateTimeFormat('en', { timeZone: zone.trim() }).resolvedOptions().timeZone;
 	} catch {
 		return 'UTC';
 	}
+}
+
+/**
+ * The real offset of an `Etc/GMT±N` zone. These count the sign backwards, the
+ * POSIX way, so `Etc/GMT+5` is five hours behind UTC. Undefined for any other zone.
+ *
+ * @param {string} zone - A canonical time zone.
+ * @returns {string | undefined}
+ */
+export function etcZoneOffset(zone) {
+	const match = /^Etc\/GMT([+-])(\d{1,2})$/.exec(zone);
+	if (!match) return undefined;
+	return `UTC${match[1] === '+' ? '-' : '+'}${match[2]}`;
 }
 
 /**

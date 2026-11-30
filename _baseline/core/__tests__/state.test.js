@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { deriveBaselineState } from '../state.js';
+import { deriveBaselineState, etcZoneOffset } from '../state.js';
 
 const derive = (settings) => deriveBaselineState(settings, {}, {}).settings;
 const deriveOptions = (options) => deriveBaselineState({}, options, {}).options;
@@ -135,5 +135,37 @@ describe('deriveBaselineState — options.assets', () => {
 		expect(resolved.fingerprint).toBe(true);
 		expect(resolved.postcss).toEqual({ entryPoints: ['index.css'] });
 		expect(resolved.esbuild.entryPoints).toEqual(['index.js']);
+	});
+});
+
+describe('deriveBaselineState — settings.timeZone', () => {
+	it('stores the canonical name, however it was typed', () => {
+		expect(derive({ timeZone: 'europe/amsterdam' }).timeZone).toBe('Europe/Amsterdam');
+		expect(derive({ timeZone: 'Etc/UTC' }).timeZone).toBe('UTC');
+		expect(derive({}).timeZone).toBe('UTC');
+	});
+
+	// `Intl` takes a fixed offset since ES2024 and the schema refuses it. Before,
+	// the schema warned and the build then ran on the offset anyway.
+	it('falls back to UTC for a fixed offset, as for a non-zone', () => {
+		expect(derive({ timeZone: '+02:00' }).timeZone).toBe('UTC');
+		expect(derive({ timeZone: 'Mars/Olympus' }).timeZone).toBe('UTC');
+	});
+
+	// A valid zone, so it is kept; index.js warns about it.
+	it('keeps an Etc/GMT zone', () => {
+		expect(derive({ timeZone: 'Etc/GMT+5' }).timeZone).toBe('Etc/GMT+5');
+	});
+});
+
+describe('etcZoneOffset', () => {
+	it('gives the real offset, sign turned the right way round', () => {
+		expect(etcZoneOffset('Etc/GMT+5')).toBe('UTC-5');
+		expect(etcZoneOffset('Etc/GMT-14')).toBe('UTC+14');
+	});
+
+	it('is undefined for every other zone', () => {
+		expect(etcZoneOffset('UTC')).toBeUndefined();
+		expect(etcZoneOffset('Europe/Amsterdam')).toBeUndefined();
 	});
 });

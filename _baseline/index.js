@@ -9,7 +9,7 @@ import markdownItAttrs from 'markdown-it-attrs';
 import { createLogger, printBannerOnce } from './core/logging/index.js';
 import { isLegacyShape, normalizeLegacyShape } from './core/back-compat/options.js';
 import { optionsSchema, settingsSchema } from './core/schema.js';
-import { deriveBaselineState } from './core/state.js';
+import { deriveBaselineState, etcZoneOffset } from './core/state.js';
 import { runPrepass } from './core/content-graph/index.js';
 import { isPrepassConfig } from './core/prepass-channel.js';
 import { gitAvailability } from './core/dates/index.js';
@@ -159,6 +159,15 @@ export default function baseline(settings = {}, options = {}) {
 
 	// Resolve state once, above the closure. Pure; no eleventyConfig.
 	const state = deriveBaselineState(settings, options, { mode });
+
+	// A valid zone with its sign backwards, and easy to pick by mistake.
+	const etcOffset = etcZoneOffset(state.settings.timeZone);
+	if (etcOffset) {
+		warnLater(
+			'settings:',
+			`timeZone, ${state.settings.timeZone} means ${etcOffset}: the Etc zones count the sign backwards, and none of them follow daylight saving. Use a place name instead, like "Europe/Amsterdam".`
+		);
+	}
 
 	// Only ask git when a source list wants it, so a site that does not use the
 	// git sources pays neither the walk nor a warning about them.

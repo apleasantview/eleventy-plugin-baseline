@@ -75,7 +75,7 @@ export const configSchema = z.object({
 const FIXED_OFFSET = /^[+-]\d{2}:?\d{2}$/;
 
 /** Whether `Intl` will take this as a time zone, and whether it is a real one. */
-function isUsableTimeZone(value) {
+export function isUsableTimeZone(value) {
 	if (FIXED_OFFSET.test(value.trim())) return false;
 	try {
 		new Intl.DateTimeFormat('en', { timeZone: value });
