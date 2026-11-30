@@ -453,7 +453,12 @@ export function createPageContext({ scope, slugIndex, settings, runtime, options
 			// plugin hops to those via the translation map.
 			const eligible = page.isDefaultLang !== false;
 			if (eligible) {
-				slugIndex.set(entry.slug, page.url, page.inputPath, { segmented: isSegmented(data) });
+				// `inherited`: nobody wrote this slug, so every page a paginated
+				// template generates shares the file's, and that is one identity.
+				slugIndex.set(entry.slug, page.url, page.inputPath, {
+					segmented: isSegmented(data),
+					inherited: data?.slug == null
+				});
 			}
 		}
 

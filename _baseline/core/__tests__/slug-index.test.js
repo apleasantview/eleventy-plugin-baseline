@@ -33,13 +33,30 @@ describe('createSlugIndex', () => {
 
 	// The case that must keep failing. A template paginating a collection emits
 	// many urls from one inputPath, exactly like a segmented page does, so the
-	// relaxation below cannot key on the inputPath alone. Duplicate slugs across
-	// collection entries are an authoring error.
+	// relaxation below cannot key on the inputPath alone. A slug someone wrote,
+	// shared across collection entries, is an authoring error.
 	it('throws when one paginating template claims a slug twice', () => {
 		const index = freshIndex();
 		index.set('dupe', '/records/one/', './src/records-single.njk');
 		expect(() => index.set('dupe', '/records/two/', './src/records-single.njk')).toThrow(
-			/slug collision: "dupe"/
+			/slug collision: "dupe" is claimed by every page \.\/src\/records-single\.njk generates/
+		);
+	});
+
+	// Pagination with no slug written: every page falls back to the file name.
+	// That is one identity, not a collision. The first page wins.
+	it('keeps the first registration for an inherited slug from one paginating template', () => {
+		const index = freshIndex();
+		index.set('list', '/list/', './src/list.njk', { inherited: true });
+		expect(() => index.set('list', '/list/2/', './src/list.njk', { inherited: true })).not.toThrow();
+		expect(index.getBySlug('list')).toBe('/list/');
+	});
+
+	it('still throws for an inherited slug colliding with a different file', () => {
+		const index = freshIndex();
+		index.set('about', '/about/', './src/a/about.md', { inherited: true });
+		expect(() => index.set('about', '/b/about/', './src/b/about.md', { inherited: true })).toThrow(
+			/slug collision: "about" used by both/
 		);
 	});
 
