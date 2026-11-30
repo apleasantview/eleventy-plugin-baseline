@@ -114,10 +114,11 @@ export function buildSocialProjections(data, canonicalUrl, dates = {}) {
 		og.article = article;
 	}
 
-	// Twitter inherits from OG automatically, so default the card and carry only
-	// the overrides that differ from their OG counterpart (emitting a duplicate
-	// is noise).
-	const twitter = { card: seo.twitterCard ?? settings.seo?.twitter?.card ?? 'summary_large_image' };
+	// Twitter inherits from OG automatically, so carry only the overrides that
+	// differ from their OG counterpart (emitting a duplicate is noise). The card
+	// defaults to the large image only when there is an image to show.
+	const image = og.image ?? seo.twitterImage;
+	const twitter = { card: seo.twitterCard ?? settings.seo?.twitter?.card ?? (image ? 'summary_large_image' : 'summary') };
 	const twitterSite = seo.twitterSite ?? settings.seo?.twitter?.site;
 	if (twitterSite) twitter.site = twitterSite;
 	const twitterCreator = settings.seo?.twitter?.creator;

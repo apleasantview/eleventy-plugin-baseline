@@ -29,9 +29,23 @@ describe('dependency-discovery guard', () => {
 
 describe('defaults', () => {
 	// Rule: a site that configures nothing still gets valid tags.
-	it('defaults og:type to website and twitter:card to summary_large_image', () => {
+	it('defaults og:type to website and twitter:card to summary', () => {
 		const { openGraph, twitter } = buildSocialProjections(bag({ title: 'About' }), canonical);
 		expect(openGraph.type).toBe('website');
+		expect(twitter.card).toBe('summary');
+	});
+
+	// Rule: the large card only when there is an image to show.
+	it('defaults twitter:card to summary_large_image when there is an og:image', () => {
+		const { twitter } = buildSocialProjections(
+			bag({ settings: { url: siteUrl, title: 'Demo', seo: { ogImage: { url: 'https://www.example.com/og.jpg' } } } }),
+			canonical
+		);
+		expect(twitter.card).toBe('summary_large_image');
+	});
+
+	it('defaults twitter:card to summary_large_image when only twitterImage is set', () => {
+		const { twitter } = buildSocialProjections(bag({ seo: { twitterImage: 'https://www.example.com/card.jpg' } }), canonical);
 		expect(twitter.card).toBe('summary_large_image');
 	});
 

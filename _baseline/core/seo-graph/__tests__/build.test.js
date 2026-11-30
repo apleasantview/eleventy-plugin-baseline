@@ -198,7 +198,7 @@ describe('createSeoNamespace', () => {
 	it('wires the Twitter projection into seo.twitter', () => {
 		const build = makeBuilder();
 		const out = build({ seo: {}, settings, page: { url: '/posts/hello/' } });
-		expect(out.twitter.card).toBe('summary_large_image');
+		expect(out.twitter.card).toBe('summary');
 	});
 
 	it('wires the assembled graph into seo.schema', () => {
