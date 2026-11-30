@@ -62,7 +62,9 @@ export function buildGraph(pages, options = {}) {
 		if (page.data?.baselineExcludeFromGraph === true) continue;
 
 		try {
-			const { document } = parseHTML(page.content);
+			// linkedom leaves `document.body` empty when <baseline-head> stands in for the <head>, so parse it as one.
+			const html = page.content.replace(/<(\/?)baseline-head\b/g, '<$1head');
+			const { document } = parseHTML(html);
 			const ctx = page.data?._pageContext ?? {};
 			const url = ctx.page?.url ?? page.url;
 
