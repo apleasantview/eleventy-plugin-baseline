@@ -79,6 +79,15 @@ export function assetsCore(eleventyConfig, moduleContext) {
 		return;
 	}
 
+	// A path outside the input folder resolves fine and is never read, because
+	// Eleventy only walks dir.input. Nothing compiles and nothing else says why.
+	if (!isPrepass && !assetsDirectory.startsWith(inputDirectory)) {
+		log.warn(
+			`dir.assets resolves to ${assetsDirectory}, outside dir.input (${inputDirectory}). ` +
+				`Eleventy only reads files under dir.input, so nothing in it will be compiled. Move the folder inside ${inputDirectory}.`
+		);
+	}
+
 	// Declared-but-never-emitted check. Baseline holds both halves of this: what
 	// `settings.head` asks the browser to load, and what the build actually put
 	// on disk. A `<link>` to a stylesheet that no entry point produces renders a

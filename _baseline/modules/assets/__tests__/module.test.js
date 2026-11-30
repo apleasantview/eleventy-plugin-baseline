@@ -5,9 +5,13 @@ import { assetsCore } from '../index.js';
  * Enough of an eleventyConfig to register against, recording the two things
  * worth asserting: what global data was declared, and what was hooked.
  */
-function register(options = { assets: { esbuild: {} } }, { isPrepass = false } = {}) {
+function register(
+	options = { assets: { esbuild: {} } },
+	{ isPrepass = false, directories = { input: './src/', assets: './src/assets/', output: './dist' } } = {}
+) {
 	const globals = {};
 	const events = {};
+	const warnings = [];
 
 	const eleventyConfig = {
 		globals,
@@ -29,12 +33,34 @@ function register(options = { assets: { esbuild: {} } }, { isPrepass = false } =
 	assetsCore(eleventyConfig, {
 		state: { settings: {}, options },
 		isPrepass,
-		directories: { input: './src/', assets: './src/assets/', output: './dist' },
-		log: { status() {}, info() {}, warn() {}, error() {} }
+		directories,
+		log: { status() {}, info() {}, warn: (message) => warnings.push(message), error() {} }
 	});
 
-	return eleventyConfig;
+	return Object.assign(eleventyConfig, { warnings });
 }
+
+describe('assetsCore, dir.assets outside dir.input', () => {
+	// Elva's D19: the path resolved, Eleventy never walked it, and two days went
+	// on fixing the path when the files needed moving.
+	const outside = { input: './src/', assets: './themes/x/assets/', output: './dist' };
+
+	it('warns, naming both paths', () => {
+		const { warnings } = register(undefined, { directories: outside });
+
+		expect(warnings).toHaveLength(1);
+		expect(warnings[0]).toContain('./themes/x/assets/');
+		expect(warnings[0]).toContain('outside dir.input (./src/)');
+	});
+
+	it('says nothing for a folder inside dir.input', () => {
+		expect(register().warnings).toEqual([]);
+	});
+
+	it('says nothing in the pre-pass', () => {
+		expect(register(undefined, { isPrepass: true, directories: outside }).warnings).toEqual([]);
+	});
+});
 
 describe('assetsCore registration', () => {
 	// The sitemap module wrote its computed entry to a key its own template never
