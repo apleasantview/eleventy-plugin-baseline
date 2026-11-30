@@ -29,7 +29,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/apleasantview/eleventy-plugin-baseline.git"
+    "url": "git+https://github.com/apleasantview/eleventy-plugin-baseline.git",
+    "directory": "_baseline"
   },
   "bugs": {
     "url": "https://github.com/apleasantview/eleventy-plugin-baseline/issues"
