@@ -203,6 +203,15 @@ describe('settings.timeZone', () => {
 		expect(parse('Mars/Olympus').success).toBe(false);
 	});
 
+	// One message each. `Intl` takes an offset, so saying it does not would send
+	// someone looking for a bug in the wrong place.
+	it('says why it refuses, offset or non-zone', () => {
+		const messages = (value) => parse(value).error.issues.map((issue) => issue.message);
+
+		expect(messages('+02:00')).toEqual([expect.stringContaining('is a fixed offset')]);
+		expect(messages('Mars/Olympus')).toEqual([expect.stringContaining('is not a time zone Intl recognises')]);
+	});
+
 	it('is optional', () => {
 		expect(settingsSchema.safeParse({}).success).toBe(true);
 	});

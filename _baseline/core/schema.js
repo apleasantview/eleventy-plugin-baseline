@@ -135,10 +135,16 @@ export const settingsSchema = z.object({
 	defaultLanguage: z.string().optional(),
 	defaultLocale: z.string().optional(),
 	// Validated by attempting it: `Intl` knows every IANA name and alias, and
-	// `supportedValuesOf` omits `UTC`, which is the default.
+	// `supportedValuesOf` omits `UTC`, which is the default. A fixed offset gets
+	// its own message, since `Intl` takes it and the refusal is ours.
 	timeZone: z
 		.string()
 		.optional()
+		.refine((value) => value === undefined || !FIXED_OFFSET.test(value.trim()), {
+			message:
+				'is a fixed offset, with no daylight saving, so it is wrong for half the year. Use a place name, like "Europe/Amsterdam"',
+			abort: true
+		})
 		.refine((value) => value === undefined || isUsableTimeZone(value), {
 			message: 'is not a time zone Intl recognises (an IANA name like "Europe/Amsterdam")'
 		}),
