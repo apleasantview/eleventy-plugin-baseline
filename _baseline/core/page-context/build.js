@@ -145,7 +145,7 @@ export function buildBreadcrumbs({ section = [], url, title, lang, isDefaultLang
  *
  * @param {{
  *   scope: { values: Map },
- *   slugIndex: { set: (slug: string, url: string, inputPath: string) => void } | null,
+ *   slugIndex: { set: (slug: string, url: string, inputPath: string, options?: { segmented?: boolean, inherited?: boolean }) => void } | null,
  *   settings: import('../types.js').BaselineSettings,
  *   runtime: { contentMap: any },
  *   options: import('../types.js').BaselineOptions,
