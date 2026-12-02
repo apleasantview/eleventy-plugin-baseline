@@ -180,7 +180,7 @@ export default function baseline(settings = {}, options = {}) {
 			warnLater(
 				'Shallow git clone, so the `:git-created` and `:git-modified` date sources are empty: every file reports the same commit. Set `fetch-depth: 0` on your checkout, or drop the git sources from `options.dates`.'
 			);
-		} else if (availability === 'none') {
+		} else if (availability === 'none' && state.options.verbose) {
 			warnLater(
 				'No git history here, so the `:git-created` and `:git-modified` date sources are empty. Dates fall through to the next source in `options.dates`.'
 			);
@@ -213,14 +213,15 @@ export default function baseline(settings = {}, options = {}) {
 		// The nested instance's config carries a tag; nothing else does.
 		const isPrepass = isPrepassConfig(eleventyConfig);
 
-		for (const args of deferredWarnings) baseLog.warn(...args);
-		deferredWarnings.length = 0;
-
 		// Three states, not two. Saying nothing gets the banner, the version line
 		// and one module summary. `verbose: false` is an explicit request for
 		// quiet and drops all three. Eleventy's own `--quiet` does the same.
 		const announce = !state.options.silent && eleventyConfig.quietMode !== true;
 		if (announce) printBannerOnce(baseLog, { version, eleventyVersion });
+
+		// After the banner, build opens with the site name and versions.
+		for (const args of deferredWarnings) baseLog.warn(...args);
+		deferredWarnings.length = 0;
 
 		// --- Eleventy compatibility check ---
 		try {
