@@ -23,7 +23,8 @@
   "keywords": [
     "eleventy-plugin",
     "eleventy",
-    "baseline"
+    "baseline",
+    "eleventy-baseline"
   ],
   "author": "Cristovao Verstraeten",
   "license": "MIT",
