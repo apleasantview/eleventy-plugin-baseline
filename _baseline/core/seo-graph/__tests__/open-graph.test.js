@@ -225,6 +225,12 @@ describe('article:* gating', () => {
 		expect(openGraph.article.authors).toEqual(['Acme']);
 	});
 
+	// The JSON-LD floor org is for validity only; OG names no author it was not given.
+	it('names no author when no Person or Organization is configured', () => {
+		const { openGraph } = buildSocialProjections(articleBag(), canonical);
+		expect(openGraph.article.authors).toBeUndefined();
+	});
+
 	// Rule: article:tag mirrors the `topics` convention, always as an array.
 	it('projects topics as article tags', () => {
 		const { openGraph } = buildSocialProjections(

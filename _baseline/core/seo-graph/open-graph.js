@@ -100,7 +100,9 @@ export function buildSocialProjections(data, canonicalUrl, dates = {}) {
 	}
 
 	// article:* only when the page projects as an article. Author chain mirrors
-	// the graph adapter's: the Person, else the primary entity (Organization).
+	// the graph adapter's for configured identity: the Person, else the
+	// Organization. The adapter's synthesised floor org is not mirrored: it
+	// exists for JSON-LD validity, and OG has no such requirement.
 	if (type === 'article') {
 		const article = {};
 		if (dates.datePublished) article.publishedTime = dates.datePublished.value;
