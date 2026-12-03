@@ -73,6 +73,15 @@ describe('deriveBaselineState — verbosity', () => {
 	});
 });
 
+// The head slice is rebuilt key by key, so a key left off the list never reaches
+// page context. titleTemplate was lost that way once.
+describe('deriveBaselineState — options.head', () => {
+	it('carries the three head keys through', () => {
+		const head = { titleSeparator: ' | ', titleTemplate: '%s | Docs', showGenerator: true };
+		expect(deriveOptions({ head }).head).toEqual(head);
+	});
+});
+
 // The image defaults live here rather than in the shortcode, because this is
 // where every other default is applied. `media` rather than `image` as the
 // namespace: it is the word already used for the output directory.

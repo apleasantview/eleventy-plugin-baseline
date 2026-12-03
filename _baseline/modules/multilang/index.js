@@ -1,10 +1,5 @@
 import { I18nPlugin } from '@11ty/eleventy';
-import {
-	normalizeLang,
-	normalizeLocale,
-	deriveLang,
-	resolveDefault
-} from '../../core/locale/index.js';
+import { normalizeLang, normalizeLocale, deriveLang, resolveDefault } from '../../core/locale/index.js';
 import { normalizeLanguageMap } from '../../core/utils/normalize-language-map.js';
 import { buildTranslations } from './utils/build-translations.js';
 import { registerTranslations } from './register-translations.js';
@@ -73,7 +68,9 @@ export function multilangCore(eleventyConfig, moduleContext) {
 	const isMultilingual = options.multilang === true && defaultLanguage && hasLanguages;
 
 	if (!isMultilingual) {
-		log.warn('Multilang inactive, needs options.multilang, settings.defaultLanguage or defaultLocale, and languages');
+		log.warn(
+			'Multilang inactive, needs options.multilingual, settings.defaultLanguage or defaultLocale, and languages'
+		);
 		return;
 	}
 
@@ -94,9 +91,7 @@ export function multilangCore(eleventyConfig, moduleContext) {
 	// and means existing front matter using either spelling keeps working.
 	// Also derives lang from data.locale when neither is set.
 	function resolvePageLang(data) {
-		return (
-			normalizeLang(data.lang || data.language || deriveLang(data.locale)) || defaultLanguage
-		);
+		return normalizeLang(data.lang || data.language || deriveLang(data.locale)) || defaultLanguage;
 	}
 
 	function resolvePageLocale(data) {
@@ -109,18 +104,9 @@ export function multilangCore(eleventyConfig, moduleContext) {
 	// 2026-05-25 via temp/workbench/multilang-glow-up/eleventy-probe/).
 	// Replaces the historical single-bag page.locale object with flat
 	// siblings on page.
-	eleventyConfig.addGlobalData(
-		'eleventyComputed.page.lang',
-		() => (data) => resolvePageLang(data)
-	);
-	eleventyConfig.addGlobalData(
-		'eleventyComputed.page.locale',
-		() => (data) => resolvePageLocale(data)
-	);
-	eleventyConfig.addGlobalData(
-		'eleventyComputed.page.translationKey',
-		() => (data) => data.translationKey
-	);
+	eleventyConfig.addGlobalData('eleventyComputed.page.lang', () => (data) => resolvePageLang(data));
+	eleventyConfig.addGlobalData('eleventyComputed.page.locale', () => (data) => resolvePageLocale(data));
+	eleventyConfig.addGlobalData('eleventyComputed.page.translationKey', () => (data) => data.translationKey);
 	eleventyConfig.addGlobalData(
 		'eleventyComputed.page.isDefaultLang',
 		() => (data) => resolvePageLang(data) === defaultLanguage
@@ -172,7 +158,10 @@ export function multilangCore(eleventyConfig, moduleContext) {
 	// `translations` is free for the string layer's global data. The store is
 	// collection-built, which means it exists in the pre-pass; the graph-built
 	// index does not, and a filter rendering links needs the earlier one.
-	const withMap = (fn) => (page, ...rest) => fn(page, runtime.translationMap.get(), ...rest);
+	const withMap =
+		(fn) =>
+		(page, ...rest) =>
+			fn(page, runtime.translationMap.get(), ...rest);
 
 	eleventyConfig.addFilter('translationsFor', withMap(translationsFor));
 	eleventyConfig.addFilter('translationIn', withMap(translationIn));

@@ -138,6 +138,7 @@ export function deriveBaselineState(settings, options, { mode } = {}) {
 		navigator: options.navigator ?? options.enableNavigatorTemplate ?? isDev,
 		head: {
 			titleSeparator: options.head?.titleSeparator,
+			titleTemplate: options.head?.titleTemplate,
 			showGenerator: options.head?.showGenerator
 		},
 		// Spread first: this slice is validated by the module, which is where its

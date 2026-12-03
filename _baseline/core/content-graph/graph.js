@@ -19,19 +19,21 @@ import { buildSectionLabelIndex, relabelBreadcrumbs } from './section-labels.js'
  * System role:
  *   The transformation between rendered output and the queryable
  *   per-page records the cascade exposes. Backlink index is built here
- *   so accessor reads stay O(1).
+ *   so a lookup by target URL stays O(1).
  *
  * Lifecycle:
  *   build-time → buildGraph runs once over the pre-pass output
- *   transform-time → createAccessors hands the cascade a live read surface
+ *   cascade-time → the entry point binds `_node`, `_backlinks` and
+ *   `_outgoing` by reading `runtime.contentGraph` directly
+ *
+ *   `createAccessors` below is exported but nothing calls it.
  *
  * Why this exists:
  *   Eleventy's cascade can't see across pages or into rendered bodies.
  *   This is the layer that lets it.
  *
  * Scope:
- *   Owns the per-page record shape, the backlink index, and the
- *   getter-backed accessor surface.
+ *   Owns the per-page record shape and the backlink index.
  *   Does not own the synthetic Eleventy run (prepass.js) or the
  *   per-page extraction logic (extractors.js).
  *

@@ -42,7 +42,7 @@
  * the virtual debug page. Object form lets the page render flag and the
  * inspector depth be tuned independently. Defaults to true in dev mode.
  *
- * @property {{ titleSeparator?: string, showGenerator?: boolean }} [head]
+ * @property {{ titleSeparator?: string, titleTemplate?: string, showGenerator?: boolean }} [head]
  * Head module options.
  *
  * @property {{ esbuild?: { minify?: boolean, target?: string } }} [assets]
