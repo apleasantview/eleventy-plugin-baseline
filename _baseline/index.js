@@ -109,10 +109,6 @@ let contentGraph = null;
 export default function baseline(settings = {}, options = {}) {
 	// Baseline no longer loads `.env` itself.
 	const mode = process.env.ELEVENTY_ENV;
-	// eslint-disable-next-line no-unused-vars
-	const isDev = mode === 'development';
-	// eslint-disable-next-line no-unused-vars
-	const isProd = mode === 'production';
 
 	// Set by the initializer below, so the logging helpers can read Eleventy's
 	// quiet mode and which pass this is. Neither is available in this scope
