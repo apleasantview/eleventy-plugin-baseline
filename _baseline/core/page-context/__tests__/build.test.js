@@ -260,6 +260,42 @@ describe('resolveTitle', () => {
 		});
 		expect(out).toBe('Baseline – Skip the setup');
 	});
+
+	it('gives a home without a tagline the site title, not the page title', () => {
+		const out = resolveTitle({
+			data: { title: 'Hello' },
+			isHome: true,
+			pageTitle: 'Hello',
+			siteTitle,
+			tagline: '',
+			separator
+		});
+		expect(out).toBe('Baseline');
+	});
+
+	it('falls back to the page title on a home with no site title or tagline', () => {
+		const out = resolveTitle({
+			data: { title: 'Hello' },
+			isHome: true,
+			pageTitle: 'Hello',
+			siteTitle: '',
+			tagline: '',
+			separator
+		});
+		expect(out).toBe('Hello');
+	});
+
+	it('keeps a home seo.title bare', () => {
+		const out = resolveTitle({
+			data: { title: 'Hello', seo: { title: 'Hello there' } },
+			isHome: true,
+			pageTitle: 'Hello there',
+			siteTitle,
+			tagline,
+			separator
+		});
+		expect(out).toBe('Hello there');
+	});
 });
 
 describe('buildBreadcrumbs', () => {

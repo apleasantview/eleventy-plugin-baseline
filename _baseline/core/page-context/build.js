@@ -30,7 +30,8 @@ export function applyTitleTemplate(template, { title, siteTitle, tagline }) {
  * Resolve the final `<title>` text.
  *
  * Precedence: per-page bare opt-out (`titleTemplate: null`) → per-page
- * template → titleless home (baked-in `siteTitle` + `tagline`) → global
+ * template → titleless home (baked-in `siteTitle` + `tagline`, or `siteTitle`
+ * alone without a tagline) → global
  * template → default (`page – site`, guarded so a page named like the site
  * stays bare). With no template set anywhere this reproduces the legacy
  * separator composition exactly.
@@ -44,7 +45,7 @@ export function resolveTitle({ data, isHome, pageTitle, siteTitle, tagline, sepa
 
 	if (pageTemplate === null) return base;
 	if (typeof pageTemplate === 'string') return applyTitleTemplate(pageTemplate, tokens);
-	if (isHome && !data?.seo?.title) return tagline ? `${siteTitle}${separator}${tagline}` : base;
+	if (isHome && !data?.seo?.title) return tagline ? `${siteTitle}${separator}${tagline}` : siteTitle || base;
 	if (typeof globalTemplate === 'string') return applyTitleTemplate(globalTemplate, tokens);
 	if (!isHome && pageTitle && siteTitle && pageTitle !== siteTitle) return `${pageTitle}${separator}${siteTitle}`;
 	return base;
