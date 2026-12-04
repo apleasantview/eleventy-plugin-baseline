@@ -1,6 +1,20 @@
-/* CSS Profile - https://apv-css-profile.netlify.app/ */
+/* CSS Profile - https://apv-css-profile.netlify.app/
+ * Entry point. Import order is cascade order. */
 
-/* 01. Profile - identity layer */
+/* 00. Tokens - primitives and their roles */
+@import './tokens/colors.css';
+@import './tokens/type.css';
+@import './tokens/space.css';
+@import './tokens/custom-media.css';
+
+/* 00. Themes - colour roles to primitives. Light is the base; order is
+ * precedence, forced colours last. */
+@import './themes/light.css';
+@import './themes/dark.css';
+@import './themes/contrast.css';
+@import './themes/forced-colors.css';
+
+/* 01. Profile - accessibility floor */
 @import './profile/profile.css';
 
 /* 02. Resets - normalized browser defaults */

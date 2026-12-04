@@ -1,7 +1,9 @@
-/* Dark theme. Deviations from the base reality in ../semantic/colors.css.
- * Applies when the OS prefers dark and no explicit choice is set,
- * or when [data-theme='dark'] is set on the root.
- * Same role contract as the base; only the primitive mappings change. */
+/* Dark theme. Only what differs from ./light.css: a role not listed here keeps
+ * its light value (the 500 hover borders and the status solids, for now).
+ * Applies when the OS prefers dark and no explicit choice is set, or when
+ * [data-theme='dark'] is set on the root. The block is repeated for the media
+ * query and the attribute: custom properties can't be shared across the two.
+ * Keep them in sync. */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
 		color-scheme: dark;
@@ -35,7 +37,6 @@
 
 		--color-accent-border-subtle: var(--color-blue-700);
 		--color-accent-border: var(--color-blue-600);
-		--color-accent-border-hover: var(--color-blue-500);
 
 		--color-accent-solid: var(--color-blue-400);
 		--color-accent-solid-hover: var(--color-blue-300);
@@ -54,9 +55,7 @@
 
 		--color-success-border-subtle: var(--color-green-700);
 		--color-success-border: var(--color-green-600);
-		--color-success-border-hover: var(--color-green-500);
 
-		--color-success-solid: var(--color-green-500);
 		--color-success-solid-hover: var(--color-green-400);
 
 		--color-success-text-muted: var(--color-green-400);
@@ -72,9 +71,7 @@
 
 		--color-warning-border-subtle: var(--color-yellow-700);
 		--color-warning-border: var(--color-yellow-600);
-		--color-warning-border-hover: var(--color-yellow-500);
 
-		--color-warning-solid: var(--color-yellow-500);
 		--color-warning-solid-hover: var(--color-yellow-400);
 
 		--color-warning-text-muted: var(--color-yellow-400);
@@ -90,9 +87,7 @@
 
 		--color-error-border-subtle: var(--color-red-700);
 		--color-error-border: var(--color-red-600);
-		--color-error-border-hover: var(--color-red-500);
 
-		--color-error-solid: var(--color-red-500);
 		--color-error-solid-hover: var(--color-red-400);
 
 		--color-error-text-muted: var(--color-red-400);
@@ -132,7 +127,6 @@
 
 	--color-accent-border-subtle: var(--color-blue-700);
 	--color-accent-border: var(--color-blue-600);
-	--color-accent-border-hover: var(--color-blue-500);
 
 	--color-accent-solid: var(--color-blue-400);
 	--color-accent-solid-hover: var(--color-blue-300);
@@ -151,9 +145,7 @@
 
 	--color-success-border-subtle: var(--color-green-700);
 	--color-success-border: var(--color-green-600);
-	--color-success-border-hover: var(--color-green-500);
 
-	--color-success-solid: var(--color-green-500);
 	--color-success-solid-hover: var(--color-green-400);
 
 	--color-success-text-muted: var(--color-green-400);
@@ -169,9 +161,7 @@
 
 	--color-warning-border-subtle: var(--color-yellow-700);
 	--color-warning-border: var(--color-yellow-600);
-	--color-warning-border-hover: var(--color-yellow-500);
 
-	--color-warning-solid: var(--color-yellow-500);
 	--color-warning-solid-hover: var(--color-yellow-400);
 
 	--color-warning-text-muted: var(--color-yellow-400);
@@ -187,9 +177,7 @@
 
 	--color-error-border-subtle: var(--color-red-700);
 	--color-error-border: var(--color-red-600);
-	--color-error-border-hover: var(--color-red-500);
 
-	--color-error-solid: var(--color-red-500);
 	--color-error-solid-hover: var(--color-red-400);
 
 	--color-error-text-muted: var(--color-red-400);

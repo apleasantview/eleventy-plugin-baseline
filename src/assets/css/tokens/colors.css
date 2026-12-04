@@ -1,6 +1,6 @@
 /* Colour primitives — raw ramps, no semantics.
- * Hues taken from profile/colors.css. Nothing here should be used directly in
- * components; the semantic tokens (--bg, --text, --blue…) map onto these.
+ * Nothing here should be used directly in components; the roles in ../themes/
+ * map onto these.
  * Lightness steps are shared across every ramp; chroma peaks where each hue
  * can actually hold it in sRGB, so color-yellow tops out lighter than color-red.
  * One exception: color-ink is a theme ramp and sets its own steps. See its note.

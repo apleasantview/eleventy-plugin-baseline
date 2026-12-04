@@ -51,17 +51,23 @@ export default {
 			{ rel: 'manifest', href: '/site.webmanifest' }
 		],
 		script: [
+			// Sets color-scheme inline as well as the theme: capo sorts the
+			// color-scheme meta below the stylesheet, where it comes too late to
+			// paint the canvas on a cold load. The inline style outranks the
+			// stylesheet for good, so theme-switcher.js keeps it in step.
+			// localStorage can throw when site data is blocked; the system theme
+			// applies then.
 			{
 				content:
-					"var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;"
+					"var r=document.documentElement;var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){r.dataset.theme=t;r.style.colorScheme=t}else{r.style.colorScheme='light dark'}"
 			},
 			{ src: '/assets/js/index.js', defer: true },
 			{ src: '/assets/js/vendor/index.js', defer: true }
 		],
 		meta: [
 			{ name: 'color-scheme', content: 'light dark' },
-			{ name: 'theme-color', content: '#e8f7ff', media: '(prefers-color-scheme: light)' },
-			{ name: 'theme-color', content: '#1c2128', media: '(prefers-color-scheme: dark)' }
+			{ name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' },
+			{ name: 'theme-color', content: '#22272e', media: '(prefers-color-scheme: dark)' }
 		]
 	},
 

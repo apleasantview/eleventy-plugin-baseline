@@ -1,13 +1,4 @@
-/* 01. Profile - identity layer */
-@import './primitives/colors.css';
-@import './primitives/typography.css';
-@import './primitives/spacing.css';
-@import './primitives/custom-media.css';
-@import './semantic/colors.css';
-@import './semantic/typography.css';
-@import './semantic/spacing.css';
-@import './themes/dark.css';
-@import './themes/contrast.css';
-@import './themes/forced-colors.css';
+/* Profile: the accessibility floor. Tokens and themes live in ../tokens and
+ * ../themes. */
 @import './accessibility/skip-link.css';
 @import './accessibility/sr-only.css';

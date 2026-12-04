@@ -68,7 +68,7 @@ Raw values, no meaning attached. Nothing in a component should name one of these
 
 ### Colour
 
-Source: `profile/primitives/colors.css`. Eleven rungs per ramp, lightness steps shared across every ramp; chroma peaks where each hue can hold it in sRGB, which is why yellow tops out lighter than red.
+Source: `tokens/colors.css`. Eleven rungs per ramp, lightness steps shared across every ramp; chroma peaks where each hue can hold it in sRGB, which is why yellow tops out lighter than red.
 
 Ink is the exception, and is listed last for it. Its steps are compressed into the dark half of the range, so its rungs mean something different from everyone else's and it carries its own descriptions.
 
@@ -174,7 +174,7 @@ Cool, hue 255. The dark theme's neutral family, and the only ramp that sets its 
 
 ### Type
 
-Source: `profile/primitives/typography.css`.
+Source: `tokens/type.css`.
 
 <details>
 <summary>
@@ -250,7 +250,7 @@ Weight has no semantic layer on purpose: the primitives are already the applicat
 
 ### Space
 
-Source: `profile/primitives/spacing.css`.
+Source: `tokens/space.css`.
 
 <details>
 <summary>
@@ -310,7 +310,7 @@ The roles components actually name. Each points at a primitive, so swapping a th
 
 ### Colour
 
-Source: `profile/semantic/colors.css`. Thirteen roles, repeated across five families. The role says what a thing is for; the family says which register it speaks in.
+Source: `themes/light.css`. Thirteen roles, repeated across five families. The role says what a thing is for; the family says which register it speaks in.
 
 {% set roles = [
 	['background', 'The page itself.'],
@@ -360,7 +360,7 @@ Source: `profile/semantic/colors.css`. Thirteen roles, repeated across five fami
 
 ### Type
 
-Source: `profile/semantic/typography.css`.
+Source: `tokens/type.css`, roles section.
 
 <details>
 <summary>
@@ -420,7 +420,7 @@ Both are `wide` today. Two names because they could diverge tomorrow, the way `-
 
 ### Space
 
-Source: `profile/semantic/spacing.css`. Three axes: `inset` is padding inside a container, `gap` is the space between items in a row, `flow` is vertical rhythm between prose.
+Source: `tokens/space.css`, roles section. Three axes: `inset` is padding inside a container, `gap` is the space between items in a row, `flow` is vertical rhythm between prose.
 
 <details>
 <summary>

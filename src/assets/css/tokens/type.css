@@ -1,0 +1,94 @@
+/* Type. Primitives first, then the roles that point at them. */
+:root {
+	--font-family-sans:
+		system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
+		'Helvetica Neue', sans-serif;
+	--font-family-mono:
+		ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+	--font-size--2: 0.75rem; /* 12px */
+	--font-size--1: 0.875rem; /* 14px */
+	--font-size-0: 1rem; /* 16px */
+	--font-size-1: 1.25rem; /* 20px */
+	--font-size-2: 1.5rem; /* 24px */
+	--font-size-3: 1.75rem; /* 28px */
+	--font-size-4: 2.125rem; /* 34px */
+	--font-size-5: 2.5rem; /* 40px */
+
+	/* Weights */
+	--font-weight-light: 300;
+	--font-weight-normal: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	/* Line height (unitless ratios). Dense by web standards: Windows packed its
+	 * chrome tight, and loosening it is the fastest way to stop looking native. */
+	--line-height-flush: 1; /* single-line chrome: menu items, captions */
+	--line-height-tight: 1.2;
+	--line-height-normal: 1.5;
+	--line-height-loose: 1.6;
+
+	/* Letter spacing */
+	--letter-spacing-tight: -0.01em;
+	--letter-spacing-normal: 0;
+	--letter-spacing-loose: 0.01em;
+	--letter-spacing-wide: 0.02em;
+	--letter-spacing-wider: 0.08em;
+}
+
+/* Fluid type, generated at build time by postcss-utopia.
+ * @link https://utopia.fyi/type/calculator?c=320,14,1.125,1280,16,1.125,5,2 */
+:root {
+	@utopia typeScale({
+		minWidth: 320,
+		maxWidth: 1280,
+		minFontSize: 14,
+		maxFontSize: 16,
+		minTypeScale: 1.125,
+		maxTypeScale: 1.125,
+		positiveSteps: 5,
+		negativeSteps: 2,
+		prefix: 'font-size-fluid'
+	});
+}
+
+/* Roles */
+:root {
+	--font-family-body: var(--font-family-sans);
+	--font-family-heading: var(--font-family-sans);
+	--font-family-code: var(--font-family-mono);
+
+	--text-size-body: var(--font-size-fluid-0);
+	--text-size-secondary: var(--font-size-fluid--1);
+	--text-size-muted: var(--font-size-fluid--2);
+	--text-size-lede: var(--font-size-fluid-1);
+	--text-size-title: var(--font-size-fluid-2);
+	--text-size-display: var(--font-size-fluid-4);
+	--text-size-code: var(--font-size-fluid--1);
+
+	/* Line-height, a decision per use, same shape as letter-spacing (its sibling).
+	 * Body breathes (normal); headings sit tight; code matches body for now. The
+	 * loose primitive stays in the lexicon for when a role reaches for it. */
+	--text-lineheight-body: var(--line-height-normal);
+	--text-lineheight-heading: var(--line-height-tight);
+	--text-lineheight-code: var(--line-height-normal);
+	--text-lineheight-loose: var(--line-height-loose);
+
+	/* Weight has no role layer: the primitives (light/normal/medium/semibold/bold)
+	 * are already the application keywords, so a role would only rename them.
+	 * Elements consume --font-weight-* directly until a weight bears real meaning. */
+
+	/* Tracking is a decision per use, even when two uses land on the same value;
+	 * body and heading could diverge tomorrow, the way font-family-heading can. */
+	--text-letterspacing-body: var(--letter-spacing-wide);
+	--text-letterspacing-heading: var(--letter-spacing-wide);
+	--text-letterspacing-summary: var(--letter-spacing-loose);
+
+	--text-inlinesize-body: 75ch;
+	--text-inlinesize-heading: fit-content;
+
+	/* Link roles */
+	--link-underline-thickness: 0.05em;
+	--link-underline-offset: 0.2em;
+}
