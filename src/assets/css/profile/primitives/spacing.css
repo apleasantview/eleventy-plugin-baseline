@@ -17,27 +17,17 @@
 	--space-32: 8rem; /* 128px, page sections / hero */
 }
 
-/* @link https://utopia.fyi/space/calculator?c=320,14,1.125,1280,16,1.125,5,2,&s=0.75,1.5|2|3|4|5|6,s-l&g=s,l,xl,12 */
-
+/* Fluid space, generated at build time by postcss-utopia. Steps xs to 4xl, the
+ * one-up pairs between them, and s-l as the one custom pair.
+ * @link https://utopia.fyi/space/calculator?c=320,14,1.125,1280,16,1.125,5,2,&s=0.75,1.5|2|3|4|5|6,s-l&g=s,l,xl,12 */
 :root {
-  --space-xs: clamp(0.6875rem, 0.6667rem + 0.1042vw, 0.75rem);
-  --space-s: clamp(0.875rem, 0.8333rem + 0.2083vw, 1rem);
-  --space-m: clamp(1.3125rem, 1.25rem + 0.3125vw, 1.5rem);
-  --space-l: clamp(1.75rem, 1.6667rem + 0.4167vw, 2rem);
-  --space-xl: clamp(2.625rem, 2.5rem + 0.625vw, 3rem);
-  --space-2xl: clamp(3.5rem, 3.3333rem + 0.8333vw, 4rem);
-  --space-3xl: clamp(4.375rem, 4.1667rem + 1.0417vw, 5rem);
-  --space-4xl: clamp(5.25rem, 5rem + 1.25vw, 6rem);
-
-  /* One-up pairs */
-  --space-xs-s: clamp(0.6875rem, 0.5833rem + 0.5208vw, 1rem);
-  --space-s-m: clamp(0.875rem, 0.6667rem + 1.0417vw, 1.5rem);
-  --space-m-l: clamp(1.3125rem, 1.0833rem + 1.1458vw, 2rem);
-  --space-l-xl: clamp(1.75rem, 1.3333rem + 2.0833vw, 3rem);
-  --space-xl-2xl: clamp(2.625rem, 2.1667rem + 2.2917vw, 4rem);
-  --space-2xl-3xl: clamp(3.5rem, 3rem + 2.5vw, 5rem);
-  --space-3xl-4xl: clamp(4.375rem, 3.8333rem + 2.7083vw, 6rem);
-
-  /* Custom pairs */
-  --space-s-l: clamp(0.875rem, 0.5rem + 1.875vw, 2rem);
+	@utopia spaceScale({
+		minWidth: 320,
+		maxWidth: 1280,
+		minSize: 14,
+		maxSize: 16,
+		positiveSteps: [1.5, 2, 3, 4, 5, 6],
+		negativeSteps: [0.75],
+		customSizes: ['s-l']
+	});
 }
