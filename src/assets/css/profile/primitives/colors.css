@@ -44,7 +44,7 @@
 	--color-ink-100: oklch(0.91 0.015 255);
 	--color-ink-200: oklch(0.86 0.02 255);
 	--color-ink-300: oklch(0.783 0.023 255);
-	--color-ink-400: oklch(0.604 0.025 255);
+	--color-ink-400: oklch(0.7 0.025 255);
 	--color-ink-500: oklch(0.534 0.024 255);
 	--color-ink-600: oklch(0.413 0.02 255);
 	--color-ink-700: oklch(0.361 0.018 255);
@@ -52,7 +52,9 @@
 	--color-ink-900: oklch(0.271 0.015 255);
 	--color-ink-950: oklch(0.246 0.015 255);
 
-	/* 🔵 Blue (hue 255) — links, primary actions */
+	/* 🔵 Blue (hue 255) — links, primary actions. 25 sits off the ramp: the
+	 * light-theme card tint, lower chroma than 50. */
+	--color-blue-25: oklch(0.97 0.014 255);
 	--color-blue-50: oklch(0.97 0.03 255);
 	--color-blue-100: oklch(0.94 0.05 255);
 	--color-blue-200: oklch(0.88 0.08 255);

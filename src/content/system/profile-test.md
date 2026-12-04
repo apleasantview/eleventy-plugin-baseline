@@ -285,7 +285,7 @@ Fixed rem steps, numbered by their 4px multiple.
 
 </summary>
 
-{{ bars(['--space-fluid-1', '--space-fluid-2', '--space-fluid-3', '--space-fluid-4', '--space-fluid-5', '--space-fluid-6', '--space-fluid-7', '--space-fluid-8', '--space-fluid-9']) }}
+{{ bars(['--space-xs', '--space-s', '--space-m', '--space-l', '--space-xl', '--space-2xl', '--space-3xl', '--space-4xl']) }}
 
 </details>
 
@@ -296,9 +296,9 @@ Fixed rem steps, numbered by their 4px multiple.
 
 </summary>
 
-One-up pairs interpolate between two adjacent steps as the viewport grows. The custom pairs jump further.
+One-up pairs interpolate between two adjacent steps as the viewport grows. The custom pair, s to l, jumps further.
 
-{{ bars(['--space-fluid-1-2', '--space-fluid-2-3', '--space-fluid-3-4', '--space-fluid-4-5', '--space-fluid-5-6', '--space-fluid-6-7', '--space-fluid-7-8', '--space-fluid-8-9', '--space-fluid-4-6', '--space-fluid-4-7', '--space-fluid-4-8']) }}
+{{ bars(['--space-xs-s', '--space-s-m', '--space-m-l', '--space-l-xl', '--space-xl-2xl', '--space-2xl-3xl', '--space-3xl-4xl', '--space-s-l']) }}
 
 </details>
 

@@ -1,25 +1,26 @@
 /* Semantic spacing roles */
 :root {
-	/* Padding blocks (inset) for containers */
-	--space-inset-3xs: var(--space-fluid-1);
-	--space-inset-2xs: var(--space-fluid-2);
-	--space-inset-xs: var(--space-fluid-3);
-	--space-inset-s: var(--space-fluid-4);
-	--space-inset-m: var(--space-fluid-5);
-	--space-inset-l: var(--space-fluid-6);
-	--space-inset-xl: var(--space-fluid-7);
-	--space-inset-2xl: var(--space-fluid-8);
-	--space-inset-3xl: var(--space-fluid-9);
+	/* Padding blocks (inset) for containers. 3xs and 2xs sit below the Utopia
+	 * steps, so they take the fixed scale. */
+	--space-inset-3xs: var(--space-1);
+	--space-inset-2xs: var(--space-2);
+	--space-inset-xs: var(--space-xs);
+	--space-inset-s: var(--space-s);
+	--space-inset-m: var(--space-m);
+	--space-inset-l: var(--space-l);
+	--space-inset-xl: var(--space-xl);
+	--space-inset-2xl: var(--space-2xl);
+	--space-inset-3xl: var(--space-4xl);
 
 	/* Gap between items in a row or wrapping cluster; the CSS `gap` property.
 	* (Sibling axes: `inset` padding inside a container; `flow` vertical rhythm
 	* between prose, below.) */
-	--space-gap-3xs: var(--space-fluid-1);
-	--space-gap-2xs: var(--space-fluid-2);
-	--space-gap-xs: var(--space-fluid-3);
-	--space-gap-s: var(--space-fluid-4);
-	--space-gap-m: var(--space-fluid-5);
-	--space-gap-l: var(--space-fluid-6);
+	--space-gap-3xs: var(--space-1);
+	--space-gap-2xs: var(--space-2);
+	--space-gap-xs: var(--space-xs);
+	--space-gap-s: var(--space-s);
+	--space-gap-m: var(--space-m);
+	--space-gap-l: var(--space-l);
 
 	/* Flow (vertical rhythm between flowing elements).
 	 * em-based so it scales with local text; defined directly, no rem primitive

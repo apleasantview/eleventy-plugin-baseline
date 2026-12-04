@@ -7,8 +7,8 @@
 		color-scheme: dark;
 
 		/* Neutral family */
-		--color-background: var(--color-ink-950);
-		--color-background-subtle: var(--color-ink-900);
+		--color-background: var(--color-ink-900);
+		--color-background-subtle: var(--color-ink-950);
 
 		--color-surface: var(--color-ink-800);
 		--color-surface-hover: var(--color-ink-700);
@@ -39,6 +39,7 @@
 
 		--color-accent-solid: var(--color-blue-400);
 		--color-accent-solid-hover: var(--color-blue-300);
+		--color-accent-on-solid: var(--color-ink-950);
 
 		--color-accent-text-muted: var(--color-blue-400);
 		--color-accent-text: var(--color-blue-300);
@@ -103,8 +104,8 @@
 	color-scheme: dark;
 
 	/* Neutral family */
-	--color-background: var(--color-ink-950);
-	--color-background-subtle: var(--color-ink-900);
+	--color-background: var(--color-ink-900);
+	--color-background-subtle: var(--color-ink-950);
 
 	--color-surface: var(--color-ink-800);
 	--color-surface-hover: var(--color-ink-700);
@@ -135,6 +136,7 @@
 
 	--color-accent-solid: var(--color-blue-400);
 	--color-accent-solid-hover: var(--color-blue-300);
+	--color-accent-on-solid: var(--color-ink-950);
 
 	--color-accent-text-muted: var(--color-blue-400);
 	--color-accent-text: var(--color-blue-300);
