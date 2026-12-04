@@ -94,6 +94,8 @@ De [[integrations | integratiegidsen]] behandelen Eleventy Base Blog en Eleventy
 
 De site die je nu leest draait op Baseline. Inhoudsopgaven komen uit de gerenderde HTML. De "Linked from"-footers en de gestructureerde data in de head komen uit de content graph. Bekijk de broncode, blader door de repo, draai het lokaal. [[about:nl | Lees het langere verhaal erachter]].
 
+Baseline komt uit [a pleasant view](https://www.apleasantview.com), een kleine webstudio in Amsterdam. De klantsites en eigen projecten van de studio draaien erop, dus het wordt gerepareerd zodra zij dat nodig hebben.
+
 Releases verschijnen doorlopend, gemarkeerd als `0.1.0-next.X`. Breaking changes komen met de regel die je moet aanpassen, in de [release notes](/release-notes/). Pin een versie voor serieus werk.
 
 </div>

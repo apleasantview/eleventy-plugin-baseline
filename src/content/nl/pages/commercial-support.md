@@ -11,7 +11,7 @@ Baseline is MIT-gelicentieerd en gratis, en dat blijft zo. Laat je het werk liev
 
 ## Wie
 
-Baseline wordt gebouwd en onderhouden door Cristovao Verstraeten bij [a pleasant view](https://www.apleasantview.com), een webconsultancy. De plugin, de documentatiesite die je nu leest en de klantensites waarop het draait zijn allemaal van dezelfde hand.
+Baseline wordt gebouwd en onderhouden door Cristovao Verstraeten bij [a pleasant view](https://www.apleasantview.com), een kleine webstudio in Amsterdam. De plugin, de documentatiesite die je nu leest en de klantensites waarop het draait zijn allemaal van dezelfde hand.
 
 ## Waarmee ik kan helpen
 

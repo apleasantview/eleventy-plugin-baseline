@@ -94,6 +94,8 @@ Les [[integrations | guides d'intégration]] couvrent Eleventy Base Blog et Elev
 
 Le site que vous lisez tourne sur Baseline. Les tables des matières sont construites à partir du HTML rendu. Les pieds de page "Linked from" et les données structurées dans le `head` viennent du graphe de contenu. Regardez le code source, parcourez le dépôt, lancez-le en local. [[about:fr | Lisez l'histoire qui va avec]].
 
+Baseline est né chez [a pleasant view](https://www.apleasantview.com), un petit studio web à Amsterdam. Les sites de ses clients et ses projets internes tournent dessus, alors il est corrigé dès qu'ils en ont besoin.
+
 Les versions sortent en continu, étiquetées `0.1.0-next.X`. Les changements cassants arrivent avec la ligne à modifier, dans les [notes de version](/release-notes/). Épinglez une version pour un travail sérieux.
 
 </div>

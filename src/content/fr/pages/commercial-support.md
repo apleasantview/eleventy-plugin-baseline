@@ -11,7 +11,7 @@ Baseline est sous licence MIT et gratuit, et le restera. Si vous préférez fair
 
 ## Qui
 
-Baseline est développé et maintenu par Cristovao Verstraeten chez [a pleasant view](https://www.apleasantview.com), un cabinet de conseil web. Le plugin, le site de documentation que vous lisez et les sites clients qui tournent dessus sont tous de la même main.
+Baseline est développé et maintenu par Cristovao Verstraeten chez [a pleasant view](https://www.apleasantview.com), un petit studio web à Amsterdam. Le plugin, le site de documentation que vous lisez et les sites clients qui tournent dessus sont tous de la même main.
 
 ## Comment je peux aider
 

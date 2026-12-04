@@ -11,7 +11,7 @@ Baseline is MIT-licensed and free, and it stays that way. If you would rather ha
 
 ## Who
 
-Baseline is built and maintained by Cristovao Verstraeten at [a pleasant view](https://www.apleasantview.com), a web consultancy. The plugin, the docs site you are reading, and the client sites it runs on are all the same pair of hands.
+Baseline is built and maintained by Cristovao Verstraeten at [a pleasant view](https://www.apleasantview.com), a small web studio in Amsterdam. The plugin, the docs site you are reading, and the client sites it runs on are all the same pair of hands.
 
 ## What I can help with
 
