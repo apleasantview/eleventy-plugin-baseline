@@ -32,7 +32,7 @@ td:first-child {
 	line-height: 1.2;
 }
 
-.u-overflow--x td {
+.overflow--x td {
 	white-space: nowrap;
 }
 
@@ -42,7 +42,7 @@ td:first-child {
 		vertical-align: text-top;
 	}
 
-	.u-overflow--x td {
+	.overflow--x td {
 		white-space: wrap;
 	}
 }

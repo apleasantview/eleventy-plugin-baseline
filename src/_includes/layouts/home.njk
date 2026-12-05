@@ -1,12 +1,12 @@
 {% extends "layouts/base.njk" %}
 
 {%- block content %}
-	<div class="l-document">
+	<div class="document">
 		<!-- content -->
-		<div class="l-document__content">
-			<div class="u-wrapper">
+		<div class="document__content">
+			<div class="wrapper">
 				{% include "components/c-breadcrumbs.njk" %}
-				<article class="u-flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+				<article class="flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
 					{{ content | safe }}
 				</article>
 			</div>

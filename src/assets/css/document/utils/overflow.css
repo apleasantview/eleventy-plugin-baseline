@@ -1,4 +1,4 @@
-.u-overflow--x {
+.overflow--x {
 	overflow-x: auto;
 	padding-block: var(--space-inset-s);
 	-webkit-overflow-scrolling: touch;

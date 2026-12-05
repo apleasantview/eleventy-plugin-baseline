@@ -1,5 +1,5 @@
 <aside style="font-size: var(--text-size-secondary)">
-	<div class="u-flow">
+	<div class="flow">
 		{% set toc = _node.headings %}
 		{% if toc.length %}
 			<nav class="c-toc" aria-labelledby="c-toc-title">
@@ -33,7 +33,7 @@
 				<details>
 					<summary id="backlinks-title">Linked from</summary>
 					<ul
-						class="backlinks u-flow--snug"
+						class="backlinks flow--snug"
 						style="list-style: none; padding-inline: 0.75rem; font-size: var(--text-size-secondary);"
 					>
 						{% for from, links in backlinks | groupby('from') %}
@@ -58,7 +58,7 @@
 				<details>
 					<summary id="outgoing-title">Outgoing links</summary>
 					<ul
-						class="outgoing u-flow"
+						class="outgoing flow"
 						style="list-style: none; padding-inline: 0.75rem; font-size: var(--text-size-secondary);"
 					>
 						{% for to, links in outgoing | groupby('to') %}

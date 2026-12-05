@@ -1,4 +1,4 @@
-.details:has(.u-label) {
+.details:has(.label) {
 	summary span {
 		display: revert;
 		font-size: var(--text-size-body);
@@ -17,7 +17,7 @@
 		margin-block: var(--space-inset-m);
 	}
 
-	.u-overflow--x {
+	.overflow--x {
 		margin-block: var(--space-inset-xs);
 		padding-block: 0;
 	}

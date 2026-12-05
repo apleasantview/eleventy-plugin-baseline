@@ -13,7 +13,7 @@ Each page lists where it is referenced and provides a short excerpt of the surro
 
 {% if _navigator.edges | length %}
 
-<div class="backlinks u-flow">
+<div class="backlinks flow">
 
 {% set edges = _navigator.edges | selectattr("internal") | list %}
 
@@ -25,12 +25,12 @@ There are {{ edges | unique('to') | length }} pages referencing {{ edges | lengt
 
 {% for to, edge in edges | sort(false, false, "to") | groupby("to") %}
 
-<div class="u-flow" style="margin-top: 2rem;">
+<div class="flow" style="margin-top: 2rem;">
 
 <p><strong>{{ loop.index }}. {{ to.split('?')[0] | truncate(90, true, '...') }}</strong>  
 <br><small>({{ edge.length }} references)</small></p>
 
-<div class="l-fluid-grid--autofill" style="margin-top: 0.5rem; column-gap: 2.5rem;">
+<div class="fluid-grid--autofill" style="margin-top: 0.5rem; column-gap: 2.5rem;">
 
 {% for link in edge %}
 

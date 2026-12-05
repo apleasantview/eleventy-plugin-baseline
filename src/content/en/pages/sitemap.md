@@ -46,7 +46,7 @@ This is the readable one. The machine-readable sitemaps live at `/sitemap.xml`.
 
 {% if pages | length %}
 
-<div class="sitemap u-flow">
+<div class="sitemap flow">
 
 {{ pages | length }} pages.
 
@@ -54,7 +54,7 @@ This is the readable one. The machine-readable sitemaps live at `/sitemap.xml`.
 
 ## {{ section | replace('-', ' ') | title }}
 
-<ul class="u-flow">
+<ul class="flow">
 {% for node in pages %}
 {% if (node.section or ['Pages']) | join(' / ') == section %}
 <li>

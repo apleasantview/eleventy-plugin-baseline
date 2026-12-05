@@ -47,7 +47,7 @@ Flip the theme switcher to check both palettes, and resize the window to watch t
 {%- endmacro %}
 
 {% macro sample(tokens, prop, text, extra) -%}
-<div class="u-overflow--x"><table><thead><tr><th>Token</th><th>Value</th><th>Sample</th></tr></thead><tbody>
+<div class="overflow--x"><table><thead><tr><th>Token</th><th>Value</th><th>Sample</th></tr></thead><tbody>
 {%- for t in tokens %}
 <tr><td><code>{{ t }}</code></td><td class="sg-value" data-token="{{ t }}"></td><td style="{{ prop }}: var({{ t }}){% if extra %}; {{ extra }}{% endif %}">{{ text }}</td></tr>
 {%- endfor %}
@@ -55,7 +55,7 @@ Flip the theme switcher to check both palettes, and resize the window to watch t
 {%- endmacro %}
 
 {% macro bars(tokens) -%}
-<div class="u-overflow--x"><table><thead><tr><th>Token</th><th>Value</th><th>Size</th></tr></thead><tbody>
+<div class="overflow--x"><table><thead><tr><th>Token</th><th>Value</th><th>Size</th></tr></thead><tbody>
 {%- for t in tokens %}
 <tr><td><code>{{ t }}</code></td><td class="sg-value" data-token="{{ t }}"></td><td><div class="sg-bar" style="width: min(var({{ t }}), 100%)"></div></td></tr>
 {%- endfor %}
@@ -504,7 +504,7 @@ Source: `document/tokens.css`. Shorthands and component defaults sitting one tie
 
 </summary>
 
-`--flow-space` is the live gap between siblings inside `.u-flow`, with `--flow-space-snug` for tighter blocks and `--flow-space-heading` above headings.
+`--flow-space` is the live gap between siblings inside `.flow`, with `--flow-space-snug` for tighter blocks and `--flow-space-heading` above headings.
 
 {{ bars(['--flow-space', '--flow-space-snug', '--flow-space-heading', '--wrapper-max-width', '--wrapper-padding-inline']) }}
 

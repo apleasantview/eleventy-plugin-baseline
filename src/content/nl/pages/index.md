@@ -10,11 +10,11 @@ translationKey: homepage
 layout: 'layouts/home.njk'
 ---
 
-<div class="reveal-stagger u-flow">
+<div class="reveal-stagger flow">
 
 <div class="c-breadcrumbs" style="--i: 1;"><a href="/release-notes/">v{{ _baseline.version }} uitgebracht</a></div>
 
-<div class="u-flow" style="--i: 1;">
+<div class="flow" style="--i: 1;">
 
 # Het build framework voor Eleventy-sites.
 
@@ -38,7 +38,7 @@ Onder de motorkap: [Eleventy](https://www.11ty.dev/) · [[image-shortcode | elev
 
 ---
 
-<div class="u-flow" style="--i: 2;">
+<div class="flow" style="--i: 2;">
 
 ## Een plugin die je toevoegt, geen starter die je kopieert
 
@@ -55,7 +55,7 @@ Verbeteringen komen binnen met `npm update`, in plaats van fixes die je nooit be
 
 ---
 
-<div class="u-flow" style="--i: 3;">
+<div class="flow" style="--i: 3;">
 
 ## De onderdelen die elk Eleventy-project uiteindelijk bouwt
 
@@ -72,7 +72,7 @@ Eleventy laat die beslissingen aan jou over. Baseline heeft ze genomen.
 
 ---
 
-<div class="u-flow" style="--i: 4;">
+<div class="flow" style="--i: 4;">
 
 ## Voeg Baseline toe aan de Eleventy-site die je al hebt
 
@@ -88,7 +88,7 @@ De [[integrations | integratiegidsen]] behandelen Eleventy Base Blog en Eleventy
 
 ---
 
-<div class="u-flow" style="--i: 5;">
+<div class="flow" style="--i: 5;">
 
 ## In het openbaar gebouwd
 
@@ -102,7 +102,7 @@ Releases verschijnen doorlopend, gemarkeerd als `0.1.0-next.X`. Breaking changes
 
 ---
 
-<div class="u-flow" style="--i: 6;">
+<div class="flow" style="--i: 6;">
 
 ## Open source
 

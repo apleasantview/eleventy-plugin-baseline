@@ -1,4 +1,4 @@
-.u-wrapper {
+.wrapper {
 	box-sizing: var(--wrapper-content-box, content-box);
 	max-width: var(--wrapper-max-width);
 	margin-inline: var(--wrapper-margin-inline);

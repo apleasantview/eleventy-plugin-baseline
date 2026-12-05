@@ -1,21 +1,21 @@
-.u-flow > * + *:not(hr) {
+.flow > * + *:not(hr) {
 	margin-block-start: var(--flow-space, 1em);
 }
 
-.u-flow--snug > * + * {
+.flow--snug > * + * {
 	margin-block-start: var(--flow-space-snug);
 }
 
-.u-flow > span + h1 {
+.flow > span + h1 {
 	margin-block-start: 0.025rem;
 }
 
-.u-flow > h1 + *,
-.u-flow > h2 + *,
-.u-flow > h2 + pre {
+.flow > h1 + *,
+.flow > h2 + *,
+.flow > h2 + pre {
 	margin-block-start: var(--flow-space-heading);
 }
 
-.u-flow > .deck {
+.flow > .deck {
 	margin-block-start: var(--flow-space);
 }

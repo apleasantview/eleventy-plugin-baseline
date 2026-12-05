@@ -1,5 +1,5 @@
-.l-document,
-.l-document--footer {
+.document,
+.document--footer {
 	--content-max-width: 60rem;
 	--content-min-width: 288px;
 	--wrapper-max-width: 60rem;
@@ -13,13 +13,13 @@
 	justify-content: center;
 
 	@media (--screen-lg) {
-		&:has(.l-document__sidebar) {
+		&:has(.document__sidebar) {
 			grid-template-columns:
 				[sidebar] minmax(min(0px, 100%), 304px)
 				[content] minmax(min(var(--content-min-width), 100%), var(--content-max-width));
 		}
 
-		&:has(.l-document__aside) {
+		&:has(.document__aside) {
 			grid-template-columns:
 				[sidebar] minmax(min(0px, 100%), 304px)
 				[content] minmax(min(var(--content-min-width), 100%), var(--content-max-width))
@@ -32,37 +32,37 @@
  * exist to line it up with a docs page; on a page whose main has no sidebar
  * (homepage, about…) they push the footer off the content column, so drop
  * them. :has() can't nest, hence the body-level check. */
-body:not(:has(main .l-document__sidebar)) .l-document--footer {
+body:not(:has(main .document__sidebar)) .document--footer {
 	grid-template-columns: [content] minmax(min(var(--content-min-width), 100%), 1fr);
 
-	> :is(.l-document__sidebar, .l-document__aside) {
+	> :is(.document__sidebar, .document__aside) {
 		display: none;
 	}
 }
 
-.l-document__content,
-.l-document__breadcrumbs,
-.l-document__navigation {
+.document__content,
+.document__breadcrumbs,
+.document__navigation {
 	grid-column: content;
 	padding-block: var(--space-inset-xs);
 }
 
-.l-document__breadcrumbs > * {
+.document__breadcrumbs > * {
 	max-width: var(--content-max-width);
 	margin-inline: auto;
 }
 
-.l-document__navigation > * {
+.document__navigation > * {
 	max-width: var(--content-max-width);
 	margin-inline: auto;
 }
 
-.l-document__sidebar,
-.l-document__aside {
+.document__sidebar,
+.document__aside {
 	display: none;
 }
 
-.l-document__sidebar {
+.document__sidebar {
 	grid-column: sidebar;
 	padding-inline: var(--space-inset-xs);
 
@@ -78,7 +78,7 @@ body:not(:has(main .l-document__sidebar)) .l-document--footer {
 	}
 }
 
-.l-document__aside {
+.document__aside {
 	grid-column: aside;
 	padding-inline: var(--space-inset-xs);
 

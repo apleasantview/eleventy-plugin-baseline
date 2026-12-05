@@ -3,7 +3,7 @@
 <div class="c-navigation-footer">
 	{%- for group in nav.footer %}
 		<div class="c-navigation-footer__section">
-			<span class="u-label">{{ group.label }}</span>
+			<span class="label">{{ group.label }}</span>
 			<ul class="c-navigation-footer__group">
 				{%- for item in group.items %}
 					{%- set active = 'active' if (item.url == page.url) %}

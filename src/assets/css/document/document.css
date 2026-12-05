@@ -14,11 +14,11 @@
 @import './blocks/table.css';
 @import './blocks/details.css';
 
-@import './layouts/l-document.css';
-@import './layouts/l-fluid-grid.css';
+@import './layout/document.css';
+@import './layout/fluid-grid.css';
 
-@import './utils/u-flow.css';
-@import './utils/u-wrapper.css';
-@import './utils/u-overflow.css';
-@import './utils/u-label.css';
-@import './utils/u-viz-hidden.css';
+@import './utils/flow.css';
+@import './utils/wrapper.css';
+@import './utils/overflow.css';
+@import './utils/label.css';
+@import './utils/viz-hidden.css';
