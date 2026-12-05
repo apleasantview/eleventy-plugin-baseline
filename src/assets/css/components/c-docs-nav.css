@@ -3,7 +3,6 @@
 }
 
 .c-docs-nav__inner {
-	padding-inline: var(--space-inset-s);
 	box-sizing: content-box;
 }
 
@@ -23,6 +22,7 @@
 }
 
 .c-docs-nav__item--next {
+	margin-block-start: 0;
 	margin-inline-start: auto;
 }
 

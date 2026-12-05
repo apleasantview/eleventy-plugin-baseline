@@ -500,13 +500,13 @@ Source: `document/tokens.css`. Shorthands and component defaults sitting one tie
 <details>
 <summary>
 
-#### Flow and wrapper
+#### Flow
 
 </summary>
 
 `--flow-space` is the live gap between siblings inside `.flow`, with `--flow-space-snug` for tighter blocks and `--flow-space-heading` above headings.
 
-{{ bars(['--flow-space', '--flow-space-snug', '--flow-space-heading', '--wrapper-max-width', '--wrapper-padding-inline']) }}
+{{ bars(['--flow-space', '--flow-space-snug', '--flow-space-heading']) }}
 
 </details>
 

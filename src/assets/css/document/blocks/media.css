@@ -1,0 +1,15 @@
+img,
+svg {
+	height: auto;
+}
+
+figure,
+picture {
+	max-width: fit-content;
+}
+
+figure figcaption {
+	font-size: var(--text-size-secondary);
+	padding-block: 0.5rem;
+	text-align: center;
+}

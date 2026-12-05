@@ -38,7 +38,8 @@
 }
 
 /* Fluid type, generated at build time by postcss-utopia.
- * @link https://utopia.fyi/type/calculator?c=320,14,1.125,1280,16,1.125,5,2 */
+ * @link https://utopia.fyi/type/calculator?c=320,14,1.125,1280,16,1.125,10,2
+ * Steps 6 to 10 are for display type (the homepage h1 is step 10). */
 :root {
 	@utopia typeScale({
 		minWidth: 320,
@@ -47,7 +48,7 @@
 		maxFontSize: 16,
 		minTypeScale: 1.125,
 		maxTypeScale: 1.125,
-		positiveSteps: 5,
+		positiveSteps: 10,
 		negativeSteps: 2,
 		prefix: 'font-size-fluid'
 	});

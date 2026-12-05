@@ -1,0 +1,12 @@
+ol {
+	padding: 0;
+	list-style-position: inside;
+}
+
+ul {
+	padding-inline-start: 1.5rem;
+}
+
+li + li {
+	margin-block-start: var(--space-inset-xs);
+}

@@ -1,0 +1,10 @@
+/* Borders. Primitives first, then the roles that point at them. */
+:root {
+	--border-radius-sm: 0.25rem; /* 4px */
+}
+
+/* Roles. One radius for now; controls and cards could diverge. */
+:root {
+	--border-radius-control: var(--border-radius-sm); /* buttons, pills */
+	--border-radius-card: var(--border-radius-sm); /* cards, install boxes */
+}

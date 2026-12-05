@@ -1,6 +1,6 @@
 // Markdown sibling for every content page: <url>/index.md
 // Rebuilds the file from page data: flat YAML front matter + body
-// (rawInput with the <section> layout wrappers stripped). Nunjucks
+// (rawInput with the layout markup stripped, see below). Nunjucks
 // expressions in the body are left unresolved for now — we'll judge
 // from output whether to render or rewrite them.
 
@@ -90,9 +90,16 @@ export default function ({ node }) {
 		url: `${siteBase}${node.url}`
 	};
 
+	// Layout markup out, text in: block wrappers on their own line go, one-line
+	// <p> and <div> elements keep only their content, and markdown-it-attrs
+	// blocks ({.class}, {style="…"}) are dropped.
 	const body = (d.page?.rawInput || '')
-		.replace(/<section[^>]*>/g, '')
-		.replace(/<\/section>/g, '')
+		.replace(/<\/?section[^>]*>/g, '')
+		.replace(/^<\/?(?:header|footer|article|aside|div|hgroup)\b[^>]*>[ \t]*$/gm, '')
+		.replace(/^<(p|div)\b[^>]*>(.*)<\/\1>[ \t]*$/gm, '$2')
+		.replace(/^<a href="([^"]*)">(.*)<\/a>[ \t]*$/gm, '[$2]($1)')
+		.replace(/[ \t]*\{(?:[.#][\w-]+[ \t]*)+\}[ \t]*$/gm, '')
+		.replace(/[ \t]*\{style="[^"]*"\}/g, '')
 		.replace(/\n{3,}/g, '\n\n')
 		.trim();
 

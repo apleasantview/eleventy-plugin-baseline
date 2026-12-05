@@ -1,3 +1,7 @@
+details summary {
+	cursor: pointer;
+}
+
 .details:has(.label) {
 	summary span {
 		display: revert;

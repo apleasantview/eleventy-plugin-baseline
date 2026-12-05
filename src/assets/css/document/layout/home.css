@@ -1,0 +1,281 @@
+/* Homepage, after the Figma frames "Homepage — commercial · a11y".
+ * Classes follow the frame names. */
+
+.home {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2xl);
+	padding-block: var(--space-xl);
+}
+
+.home .section-inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xl);
+	max-inline-size: var(--canon-max);
+	margin-inline: auto;
+	padding-inline: var(--canon-gutter);
+}
+
+.home :is(.copy, .intro, hgroup, .card, .column) > * {
+	margin: 0;
+}
+
+/* No rules under the homepage headings. */
+.home :is(h1, h2, h3) {
+	padding: 0;
+	border: 0;
+}
+
+.home h1 {
+	font-size: var(--font-size-fluid-10);
+}
+
+.home h2 {
+	font-size: var(--font-size-fluid-7);
+}
+
+.home .label {
+	color: var(--color-accent-text-muted);
+}
+
+.link-line {
+	font-size: var(--text-size-secondary);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* Hero: copy and illustration, 7 · 1 · 8. */
+.hero .section-inner {
+	display: grid;
+
+	@media (--screen-md) {
+		& {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 8fr);
+			column-gap: var(--canon-gutter);
+		}
+	}
+}
+
+.hero .copy {
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	gap: var(--space-m);
+}
+
+.hero .install {
+	align-self: stretch;
+}
+
+.release-pill {
+	padding: var(--space-1) var(--space-3);
+	font-size: var(--text-size-muted);
+	font-weight: var(--font-weight-semibold);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--border-radius-control);
+
+	a {
+		color: var(--color-accent-text-muted);
+		text-decoration: none;
+	}
+}
+
+.hero .lead {
+	font-size: var(--font-size-fluid-3);
+	color: var(--color-text-muted);
+}
+
+.ctas p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+}
+
+.ctas a {
+	padding: var(--space-1) var(--space-4);
+	font-weight: var(--font-weight-semibold);
+	text-decoration: none;
+	color: var(--color-text);
+	background-color: var(--color-background);
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-control);
+
+	&:first-child {
+		color: var(--color-accent-on-solid);
+		background-color: var(--color-accent-solid);
+		border-color: var(--color-accent-solid);
+	}
+
+	&:first-child:hover {
+		background-color: var(--color-accent-solid-hover);
+		border-color: var(--color-accent-solid-hover);
+	}
+}
+
+/* Install boxes, raised. Beats Prism's background. */
+.install pre[class*='language-'] {
+	margin: 0;
+	background: var(--color-background);
+	border-color: var(--color-border-subtle);
+	border-radius: var(--border-radius-card);
+}
+
+/* Prompt as generated content, so copying skips it. */
+.install pre.language-bash code::before {
+	content: '$ ';
+	color: var(--color-text-muted);
+}
+
+.hero-illustration:empty {
+	display: none;
+}
+
+/* Intro: label, heading and lead. */
+.home :is(.intro, hgroup) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+	max-inline-size: var(--text-inlinesize-body);
+}
+
+.home .intro .lead {
+	font-size: var(--text-size-lede);
+	color: var(--color-text-muted);
+}
+
+/* Two columns of cards, and three plain columns. */
+.home .columns {
+	display: grid;
+	gap: var(--space-m);
+	column-gap: var(--space-xl);
+}
+
+.starter-vs-plugin .columns {
+	@media (--screen-md) {
+		& {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+}
+
+.built-in-the-open .columns {
+	@media (--screen-lg) {
+		& {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+}
+
+.home .column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+}
+
+/* Feature cards, three across. */
+.home .grid {
+	display: grid;
+	gap: var(--space-m);
+
+	@media (--screen-lg) {
+		& {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+}
+
+/* Existing site: intro and guides side by side, 7 · 2 · 7. */
+.existing-site .section-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr); /* long code lines scroll, not stretch */
+	align-items: start;
+
+	@media (--screen-md) {
+		& {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: calc(var(--canon-gutter) * 2);
+		}
+	}
+}
+
+.existing-site .intro {
+	gap: var(--space-m);
+}
+
+.guides {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-s);
+}
+
+/* Cards */
+.home .card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+	padding-block: var(--space-s-m);
+	padding-inline: var(--space-s-m);
+	background-color: var(--color-background-subtle);
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--border-radius-card);
+
+	h3 {
+		font-size: var(--text-size-lede);
+	}
+
+	/* Descriptions are muted; links keep their own colour. */
+	p {
+		color: var(--color-text-muted);
+	}
+}
+
+.starter-vs-plugin .card {
+	gap: var(--space-s);
+	padding-block: var(--space-m);
+	padding-inline: var(--space-l);
+
+	h3 {
+		font-size: var(--text-size-title);
+	}
+
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+
+	li::before {
+		content: '– ';
+		font-weight: var(--font-weight-bold);
+		color: var(--color-text-muted);
+	}
+}
+
+.home .card--accent {
+	background-color: var(--color-background);
+	border: 2px solid var(--color-accent-solid);
+
+	li::before {
+		content: '✓ ';
+		color: var(--color-accent-solid);
+	}
+}
+
+/* Guide cards: the whole card is the link. */
+.home .card--link {
+	position: relative;
+	padding-block: var(--space-s);
+	padding-inline: var(--space-m);
+	background-color: var(--color-background);
+
+	h3 a {
+		color: var(--color-text);
+		text-decoration: none;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+		}
+	}
+}

@@ -1,26 +1,24 @@
 {% extends "layouts/base.njk" %}
 
+{#- Docs, integrations, release notes. Set `docsNav` in directory data for the prev/next nav. -#}
+{%- set docsNav = docsNav or "c-docs-nav" %}
+
 {%- block content %}
-	{%- include "components/c-docs-toc--details.njk" %}
-	<div class="document">
-		<div class="document__breadcrumbs">{% include "components/c-breadcrumbs.njk" %}</div>
-		<!-- sidebar -->
-		<div class="document__sidebar">{% include "components/c-docs-toc--sidebar.njk" %}</div>
-		<!-- content -->
-		<div class="document__content">
-			<div class="wrapper">
-				<article class="flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
-					{%- if _pagebreak %}
-						<span class="label c-page-parts--top">Page {{ _pagebreak.number }} of {{ _pagebreak.total }}</span>
-					{%- endif %}
-					<h1>{{ title }}</h1>
-					{{ content | safe }}
-					{%- include "components/c-page-parts.njk" %}
-				</article>
-			</div>
+	<div class="docs">
+		<div class="docs-inner">
+			{%- include "components/c-docs-toc--details.njk" %}
+			<div class="breadcrumbs">{% include "components/c-breadcrumbs.njk" %}</div>
+			<div class="sidebar">{% include "components/c-docs-toc--sidebar.njk" %}</div>
+			<article class="content flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+				{%- if _pagebreak %}
+					<span class="label c-page-parts--top">Page {{ _pagebreak.number }} of {{ _pagebreak.total }}</span>
+				{%- endif %}
+				<h1>{{ title }}</h1>
+				{{ content | safe }}
+				{%- include "components/c-page-parts.njk" %}
+			</article>
+			<div class="aside">{% include "partials/document-aside.njk" %}</div>
+			<div class="navigation">{%- include "components/" + docsNav + ".njk" %}</div>
 		</div>
-		<!-- aside -->
-		<div class="document__aside">{% include "partials/document-aside.njk" %}</div>
-		<div class="document__navigation">{%- include "components/c-docs-nav.njk" %}</div>
 	</div>
 {%- endblock %}

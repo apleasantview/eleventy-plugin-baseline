@@ -10,110 +10,274 @@ translationKey: homepage
 layout: 'layouts/home.njk'
 ---
 
-<div class="reveal-stagger flow">
+<section class="section hero" style="--i: 1;">
 
-<div class="c-breadcrumbs" style="--i: 1;"><a href="/release-notes/">v{{ _baseline.version }} uitgebracht</a></div>
+<div class="section-inner">
 
-<div class="flow" style="--i: 1;">
+<div class="copy">
+
+<p class="release-pill"><a href="/release-notes/">v{{ _baseline.version }} uitgebracht →</a></p>
 
 # Het build framework voor Eleventy-sites.
 
-{{ settings.languages[lang].tagline }} {style="--flow-space-heading:0.5em"}
+<p class="lead">{{ settings.languages[lang].tagline }}</p>
 
 Assets, afbeeldingen, head-tags, gestructureerde data, talen en sitemaps, beslist en op elkaar afgestemd. Een framework in wat het beslist, een plugin in hoe het installeert.
 
-Nieuw met Eleventy? Begin met het [[introduction | introductiehoofdstuk]], of start een nieuwe site met één commando:
+<div class="ctas">
+
+[[quickstart | Aan de slag]] [[integrations | Toevoegen aan een bestaande site]]
+
+</div>
+
+<div class="install">
 
 ```bash
 npm create eleventy-baseline my-site
 ```
 
-Het maakt de site die de [[quickstart | quickstart]] doorloopt, dus elk bestand dat het aanmaakt wordt daar uitgelegd.
-
-Liever bouwen dan lezen? De [[tutorial | tutorial]] gaat van een lege map naar een site in twee talen. Waar hij eindigt, dat zijn de templates `simple` en `multilingual`.
-
-Onder de motorkap: [Eleventy](https://www.11ty.dev/) · [[image-shortcode | eleventy-img]] · [[content-helpers | Markdown]] · [[globals | Nunjucks]] · [[assets-pipeline | PostCSS]] · [[assets | esbuild]]
+</div>
 
 </div>
 
----
+<div class="hero-illustration"></div>
 
-<div class="flow" style="--i: 2;">
+</div>
+
+</section>
+
+<section class="section starter-vs-plugin" aria-labelledby="een-plugin-die-je-toevoegt-geen-starter-die-je-kopieert" style="--i: 2;">
+
+<div class="section-inner">
+
+<hgroup class="intro">
+
+<p class="label">Geen starter</p>
 
 ## Een plugin die je toevoegt, geen starter die je kopieert
 
-Baseline is de infrastructuur onder je Eleventy-site, geen starter erbovenop. Je schrijft je eigen templates, CSS en componenten, in plaats van weg te drijven van die van een starter.
+<p class="lead">Baseline regelt de infrastructuur. Jij richt je op de templates, CSS en componenten die je site van jou maken.</p>
 
-Verbeteringen komen binnen met `npm update`, in plaats van fixes die je nooit bereiken.
+</hgroup>
 
-**Met Baseline,**
+<div class="columns">
 
-- installeer je het zoals elke Eleventy-plugin.
-- werkt het met sites die je al hebt.
+<article class="card">
+
+### Een starter
+
+- Je kopieert hem één keer, aan het begin.
+- Je site drijft er steeds verder van af.
+- Zijn fixes bereiken je nooit.
+- Zijn structuur moet je zelf onderhouden.
+
+</article>
+
+<article class="card card--accent">
+
+### Baseline
+
+- Je installeert het zoals elke Eleventy-plugin.
+- Verbeteringen komen binnen met `npm update`.
+- Je templates, CSS en componenten blijven van jou.
+- Het werkt met een site die je al hebt.
+
+</article>
 
 </div>
 
----
+</div>
 
-<div class="flow" style="--i: 3;">
+</section>
+
+<section class="section what-you-get" aria-labelledby="de-onderdelen-die-elk-eleventy-project-uiteindelijk-bouwt" style="--i: 3;">
+
+<div class="section-inner">
+
+<hgroup class="intro">
+
+<p class="label">Wat je krijgt</p>
 
 ## De onderdelen die elk Eleventy-project uiteindelijk bouwt
 
-Eleventy laat die beslissingen aan jou over. Baseline heeft ze genomen.
+<p class="lead">Eleventy laat die beslissingen aan jou over. Baseline heeft ze genomen.</p>
 
-- **SEO en gestructureerde data.** `<baseline-head>` schrijft de canonical link, Open Graph, Twitter Cards en JSON-LD vanuit één instellingenbestand, met overrides per pagina.
-- **Afbeeldingen.** Een `image`-shortcode: één regel wordt een `<picture>` in AVIF, WebP en JPEG op vijf breedtes, lazy-loaded.
-- **Asset pipeline.** `index.css` via PostCSS, `index.js` via esbuild. Eén entry point per map.
-- **Meertaligheid.** Collecties per taal, vertaalkoppelingen, hreflang en i18n-filters, per map.
-- **Sitemaps.** `/sitemap.xml` uit je gebouwde pagina's, per taal als de site meertalig is. Noindex-pagina's blijven erbuiten.
-- **Eén content graph.** Backlinks, breadcrumbs en wikilinks die het verplaatsen van een map overleven, uit één graph die na het renderen wordt gebouwd.
+</hgroup>
+
+<div class="grid">
+
+<article class="card">
+
+### SEO en gestructureerde data
+
+`<baseline-head>` schrijft de canonical link, Open Graph, Twitter Cards en JSON-LD vanuit één instellingenbestand, met overrides per pagina.
+
+[[head | Lees de docs →]] {.link-line}
+
+</article>
+
+<article class="card">
+
+### Asset pipeline
+
+`index.css` via PostCSS, `index.js` via esbuild. Eén entry point per map.
+
+[[assets | Lees de docs →]] {.link-line}
+
+</article>
+
+<article class="card">
+
+### Afbeeldingen
+
+Een image-shortcode: één regel wordt een `<picture>` in AVIF, WebP en JPEG op vijf breedtes, lazy-loaded.
+
+[[image-shortcode | Lees de docs →]] {.link-line}
+
+</article>
+
+<article class="card">
+
+### Meertaligheid
+
+Collecties per taal, vertaalkoppelingen, hreflang en i18n-filters, per map.
+
+[[multilang | Lees de docs →]] {.link-line}
+
+</article>
+
+<article class="card">
+
+### Sitemaps
+
+`/sitemap.xml` uit je gebouwde pagina's, per taal als de site meertalig is. Noindex-pagina's blijven erbuiten.
+
+[[sitemap | Lees de docs →]] {.link-line}
+
+</article>
+
+<article class="card">
+
+### Eén content graph
+
+Backlinks, breadcrumbs en wikilinks die het verplaatsen van een map overleven, uit één graph die na het renderen wordt gebouwd.
+
+[[content-graph | Lees de docs →]] {.link-line}
+
+</article>
 
 </div>
 
----
+</div>
 
-<div class="flow" style="--i: 4;">
+</section>
+
+<section class="section existing-site" aria-labelledby="voeg-baseline-toe-aan-de-eleventy-site-die-je-al-hebt" style="--i: 4;">
+
+<div class="section-inner">
+
+<div class="intro">
+
+<hgroup>
+
+<p class="label">Heb je al een site?</p>
 
 ## Voeg Baseline toe aan de Eleventy-site die je al hebt
 
-Werkt ook met bestaande projecten. Installeer de plugin en registreer hem in je config:
+<p class="lead">Baseline past in elke Eleventy-site, ook in de site die je al hebt. Installeer de plugin en registreer hem in je config:</p>
+
+</hgroup>
+
+<div class="install">
 
 ```bash
 npm install @apleasantview/eleventy-plugin-baseline
 ```
 
-De [[integrations | integratiegidsen]] behandelen Eleventy Base Blog en Eleventy Excellent.
+</div>
 
 </div>
 
----
+<div class="guides">
 
-<div class="flow" style="--i: 5;">
+<article class="card card--link">
 
-## In het openbaar gebouwd
+### [[integrate-eleventy-base-blog | Eleventy Base Blog →]]
 
-De site die je nu leest draait op Baseline. Inhoudsopgaven komen uit de gerenderde HTML. De "Linked from"-footers en de gestructureerde data in de head komen uit de content graph. Bekijk de broncode, blader door de repo, draai het lokaal. [[about:nl | Lees het langere verhaal erachter]].
+Integratiegids voor de officiële starter-blog.
 
-Baseline komt uit [a pleasant view](https://www.apleasantview.com), een kleine webstudio in Amsterdam. De klantsites en eigen projecten van de studio draaien erop, dus het wordt gerepareerd zodra zij dat nodig hebben.
+</article>
 
-Releases verschijnen doorlopend, gemarkeerd als `0.1.0-next.X`. Breaking changes komen met de regel die je moet aanpassen, in de [release notes](/release-notes/). Pin een versie voor serieus werk.
+<article class="card card--link">
 
-</div>
+### [[integrate-eleventy-excellent | Eleventy Excellent →]]
 
----
+Integratiegids voor de community-starter.
 
-<div class="flow" style="--i: 6;">
-
-## Open source
-
-MIT-gelicentieerd, gratis en onderhouden door [a pleasant view](https://www.apleasantview.com).
-
-Vragen over Eleventy zelf? Kom naar de [Eleventy Discord](https://www.11ty.dev/blog/discord/).
-
-[[commercial-support:nl | Commerciële ondersteuning]] krijg je rechtstreeks van de maintainer.
-
-Een bug gevonden? [Open een issue](https://github.com/apleasantview/eleventy-plugin-baseline/issues). Als de docs en Baseline het oneens zijn, kloppen de docs waarschijnlijk niet.
+</article>
 
 </div>
 
 </div>
+
+</section>
+
+<section class="section built-in-the-open" aria-labelledby="de-site-die-je-nu-leest-draait-op-baseline" style="--i: 5;">
+
+<div class="section-inner">
+
+<div class="intro">
+
+<hgroup>
+
+<p class="label">In het openbaar gebouwd</p>
+
+## De site die je nu leest draait op Baseline
+
+<p class="lead">Bekijk de broncode. Blader door de repo. Draai het lokaal.</p>
+
+</hgroup>
+
+Inhoudsopgaven komen uit de gerenderde HTML. De "Linked from"-footers en de gestructureerde data in de head komen uit de content graph.
+
+[Bekijk de repo op GitHub →](https://github.com/apleasantview/eleventy-plugin-baseline) {.link-line}
+
+</div>
+
+<div class="columns">
+
+<div class="column">
+
+### Open source
+
+MIT-gelicentieerd en gratis. Vragen over Eleventy zelf? Kom naar de [Eleventy Discord](https://www.11ty.dev/blog/discord/). Een bug gevonden? Als de docs en Baseline het oneens zijn, kloppen de docs waarschijnlijk niet.
+
+[Open een issue →](https://github.com/apleasantview/eleventy-plugin-baseline/issues) {.link-line}
+
+</div>
+
+<div class="column">
+
+### Doorlopende releases
+
+Releases verschijnen doorlopend, gemarkeerd als `0.1.0-next.X`. Breaking changes komen met de regel die je moet aanpassen, in de release notes. Pin een versie voor serieus werk.
+
+[Release notes →](/release-notes/) {.link-line}
+
+</div>
+
+<div class="column">
+
+### De studio erachter
+
+Baseline wordt ontwikkeld door [a pleasant view](https://www.apleasantview.com/), een kleine webstudio in Amsterdam. De klantsites en eigen projecten van de studio draaien erop, dus het wordt gerepareerd zodra zij dat nodig hebben.
+
+[[commercial-support:nl | Commerciële ondersteuning →]] {.link-line}
+
+</div>
+
+</div>
+
+</div>
+
+</section>

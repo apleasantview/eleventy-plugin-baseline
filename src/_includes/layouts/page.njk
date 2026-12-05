@@ -1,18 +1,14 @@
 {% extends "layouts/base.njk" %}
 
 {%- block content %}
-	<div class="document">
-		<div class="document__breadcrumbs">{% include "components/c-breadcrumbs.njk" %}</div>
-		<!-- content -->
-		<div class="document__content">
-			<div class="wrapper">
-				<article class="flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
-					<h1>{{ title }}</h1>
-					{{ content | safe }}
-				</article>
-			</div>
+	<div class="page">
+		<div class="page-inner">
+			<div class="breadcrumbs">{% include "components/c-breadcrumbs.njk" %}</div>
+			<article class="content flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+				<h1>{{ title }}</h1>
+				{{ content | safe }}
+			</article>
 		</div>
-		<div style="margin-block-start: var(--space-inset-s)"></div>
 	</div>
 
 	{% if slug == 'not-found' %}

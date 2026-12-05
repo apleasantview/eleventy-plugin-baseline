@@ -28,7 +28,7 @@
 		minSize: 14,
 		maxSize: 16,
 		positiveSteps: [1.5, 2, 3, 4, 5, 6],
-		negativeSteps: [0.75],
+		negativeSteps: [0.5, 0.75],
 		customSizes: ['s-l']
 	});
 }

@@ -10,25 +10,27 @@ translationKey: homepage
 layout: 'layouts/home.njk'
 ---
 
-<div class="reveal-stagger flow">
+<section class="section hero" style="--i: 1;">
 
-<section class="c-hero" style="--i: 1;">
+<div class="section-inner">
 
-<div class="c-hero__copy flow">
+<div class="copy">
 
-<div class="c-breadcrumbs"><a href="/release-notes/">v{{ _baseline.version }} shipped →</a></div>
+<p class="release-pill"><a href="/release-notes/">v{{ _baseline.version }} shipped →</a></p>
 
 # The build framework for Eleventy sites.
 
-<p class="c-hero__lead">{{ settings.languages[lang].tagline }}</p>
+<p class="lead">{{ settings.languages[lang].tagline }}</p>
 
 Assets, images, head tags, structured data, languages and sitemaps, decided and wired together. A framework in what it decides, a plugin in how it installs.
 
-<div class="c-hero__actions">
+<div class="ctas">
 
 [[quickstart | Get started]] [[integrations | Add to an existing site]]
 
 </div>
+
+<div class="install">
 
 ```bash
 npm create eleventy-baseline my-site
@@ -36,25 +38,31 @@ npm create eleventy-baseline my-site
 
 </div>
 
-<div class="c-hero__media"></div>
+</div>
+
+<div class="hero-illustration"></div>
+
+</div>
 
 </section>
 
-<section class="c-home-section" style="--i: 2;">
+<section class="section starter-vs-plugin" aria-labelledby="a-plugin-you-add-not-a-starter-you-copy" style="--i: 2;">
 
-<header class="c-home-section__intro flow">
+<div class="section-inner">
+
+<hgroup class="intro">
 
 <p class="label">Not a starter</p>
 
 ## A plugin you add, not a starter you copy
 
-<p class="c-home-section__lead">Baseline handles the infrastructure. Focus on the templates, CSS and components that make your site yours.</p>
+<p class="lead">Baseline handles the infrastructure. Focus on the templates, CSS and components that make your site yours.</p>
 
-</header>
+</hgroup>
 
-<div class="fluid-grid">
+<div class="columns">
 
-<article class="c-card flow">
+<article class="card">
 
 ### A starter
 
@@ -65,7 +73,7 @@ npm create eleventy-baseline my-site
 
 </article>
 
-<article class="c-card c-card--accent flow">
+<article class="card card--accent">
 
 ### Baseline
 
@@ -78,105 +86,121 @@ npm create eleventy-baseline my-site
 
 </div>
 
+</div>
+
 </section>
 
-<section class="c-home-section" style="--i: 3;">
+<section class="section what-you-get" aria-labelledby="the-parts-every-eleventy-project-ends-up-building" style="--i: 3;">
 
-<header class="c-home-section__intro flow">
+<div class="section-inner">
+
+<hgroup class="intro">
 
 <p class="label">What you get</p>
 
 ## The parts every Eleventy project ends up building
 
-<p class="c-home-section__lead">Eleventy leaves these decisions to you. Baseline has made them.</p>
+<p class="lead">Eleventy leaves these decisions to you. Baseline has made them.</p>
 
-</header>
+</hgroup>
 
-<div class="fluid-grid">
+<div class="grid">
 
-<article class="c-card flow">
+<article class="card">
 
 ### SEO and structured data
 
 `<baseline-head>` writes the canonical link, Open Graph, Twitter Cards and JSON-LD from one settings file, with per-page overrides.
 
-[[head | Read the docs →]]
+[[head | Read the docs →]] {.link-line}
 
 </article>
 
-<article class="c-card flow">
+<article class="card">
 
 ### Asset pipeline
 
 `index.css` through PostCSS, `index.js` through esbuild. One entry point per folder.
 
-[[assets | Read the docs →]]
+[[assets | Read the docs →]] {.link-line}
 
 </article>
 
-<article class="c-card flow">
+<article class="card">
 
 ### Images
 
 An image shortcode: one line becomes a `<picture>` in AVIF, WebP and JPEG at five widths, lazy-loaded.
 
-[[image-shortcode | Read the docs →]]
+[[image-shortcode | Read the docs →]] {.link-line}
 
 </article>
 
-<article class="c-card flow">
+<article class="card">
 
 ### Multilingual
 
 Per-language collections, translation mapping, hreflang and i18n filters, by folder.
 
-[[multilang | Read the docs →]]
+[[multilang | Read the docs →]] {.link-line}
 
 </article>
 
-<article class="c-card flow">
+<article class="card">
 
 ### Sitemaps
 
 `/sitemap.xml` from your built pages, per language when multilingual. Noindex pages stay out.
 
-[[sitemap | Read the docs →]]
+[[sitemap | Read the docs →]] {.link-line}
 
 </article>
 
-<article class="c-card flow">
+<article class="card">
 
 ### One content graph
 
 Backlinks, breadcrumbs and wikilinks that survive a folder move, from one graph built after render.
 
-[[content-graph | Read the docs →]]
+[[content-graph | Read the docs →]] {.link-line}
 
 </article>
 
 </div>
 
+</div>
+
 </section>
 
-<section class="c-home-section" style="--i: 4;">
+<section class="section existing-site" aria-labelledby="add-baseline-to-the-eleventy-site-you-already-have" style="--i: 4;">
 
-<header class="c-home-section__intro flow">
+<div class="section-inner">
+
+<div class="intro">
+
+<hgroup>
 
 <p class="label">Already have a site?</p>
 
 ## Add Baseline to the Eleventy site you already have
 
-<p class="c-home-section__lead">Baseline goes into any Eleventy site, including the one you already have. Install the plugin and register it in your config:</p>
+<p class="lead">Baseline goes into any Eleventy site, including the one you already have. Install the plugin and register it in your config:</p>
+
+</hgroup>
+
+<div class="install">
 
 ```bash
 npm install @apleasantview/eleventy-plugin-baseline
 ```
 
-</header>
+</div>
 
-<div class="fluid-grid">
+</div>
 
-<article class="c-card c-card--link flow">
+<div class="guides">
+
+<article class="card card--link">
 
 ### [[integrate-eleventy-base-blog | Eleventy Base Blog →]]
 
@@ -184,7 +208,7 @@ Integration guide for the official starter blog.
 
 </article>
 
-<article class="c-card c-card--link flow">
+<article class="card card--link">
 
 ### [[integrate-eleventy-excellent | Eleventy Excellent →]]
 
@@ -194,58 +218,66 @@ Integration guide for the community starter.
 
 </div>
 
+</div>
+
 </section>
 
-<section class="c-home-section" style="--i: 5;">
+<section class="section built-in-the-open" aria-labelledby="the-site-youre-reading-runs-on-baseline" style="--i: 5;">
 
-<header class="c-home-section__intro flow">
+<div class="section-inner">
+
+<div class="intro">
+
+<hgroup>
 
 <p class="label">Built in the open</p>
 
 ## The site you're reading runs on Baseline
 
-<p class="c-home-section__lead">View source. Browse the repo. Run it locally.</p>
+<p class="lead">View source. Browse the repo. Run it locally.</p>
+
+</hgroup>
 
 Tables of contents come from the rendered HTML. "Linked from" footers and structured data in the head come from the content graph.
 
-[Browse the repo on GitHub →](https://github.com/apleasantview/eleventy-plugin-baseline)
+[Browse the repo on GitHub →](https://github.com/apleasantview/eleventy-plugin-baseline) {.link-line}
 
-</header>
+</div>
 
-<div class="fluid-grid">
+<div class="columns">
 
-<div class="flow">
+<div class="column">
 
 ### Open source
 
 MIT-licensed and free. Questions about Eleventy itself? Join the [Eleventy Discord](https://www.11ty.dev/blog/discord/). Found a bug? If the docs and Baseline disagree, the docs are probably wrong.
 
-[Open an issue →](https://github.com/apleasantview/eleventy-plugin-baseline/issues)
+[Open an issue →](https://github.com/apleasantview/eleventy-plugin-baseline/issues) {.link-line}
 
 </div>
 
-<div class="flow">
+<div class="column">
 
 ### Rolling releases
 
 Releases are continuous, marked `0.1.0-next.X`. Breaking changes come with the line to change, in the release notes. Pin a version for serious work.
 
-[Release notes →](/release-notes/)
+[Release notes →](/release-notes/) {.link-line}
 
 </div>
 
-<div class="flow">
+<div class="column">
 
 ### The studio behind it
 
 Baseline is developed by [a pleasant view](https://www.apleasantview.com/), a small web studio in Amsterdam. Its client sites and internal projects run on it, so it gets fixed when they need it.
 
-[[commercial-support | Commercial support →]]
+[[commercial-support | Commercial support →]] {.link-line}
+
+</div>
 
 </div>
 
 </div>
 
 </section>
-
-</div>

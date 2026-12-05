@@ -1,0 +1,18 @@
+pre,
+code:not(pre code) {
+	background: var(--color-background-subtle);
+}
+
+pre {
+	border: 0.0625em solid var(--color-border);
+	padding: 0.5em;
+	padding-inline-end: 0.75em;
+	box-sizing: content-box;
+	overflow: auto;
+}
+
+code:not(pre code) {
+	padding-inline: 0.25em;
+	border-radius: 0.1em;
+	word-wrap: break-word;
+}

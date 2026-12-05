@@ -5,6 +5,7 @@
 @import './tokens/colors.css';
 @import './tokens/type.css';
 @import './tokens/space.css';
+@import './tokens/borders.css';
 @import './tokens/custom-media.css';
 
 /* 00. Themes - colour roles to primitives. Light is the base; order is

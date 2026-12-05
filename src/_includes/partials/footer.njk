@@ -1,23 +1,15 @@
-<footer>
-	<div class="c-footer document--footer">
-		<div class="document__sidebar"></div>
-		<div class="wrapper">
-			<div class="document__content">
-				<div class="c-footer__inner">
-					<div class="c-footer__group">
-						<div class="c-footer__block">
-							<p><strong>{{ settings.title }}</strong></p>
-							<p><small>{{ settings.tagline }}</small></p>
-							<p><small>Open source under MIT | Commit: {{ helpers.buildCommit() | safe }}</small></p>
-						</div>
-						{% include "components/c-navigation-footer.njk" %}
-					</div>
-					<div class="c-footer__block">
-						<p><small>&copy; 2026 - a project by <a href="https://www.apleasantview.com/">a pleasant view</a></small></p>
-					</div>
-				</div>
+<footer class="c-footer">
+	<div class="c-footer__inner">
+		<div class="c-footer__group">
+			<div class="c-footer__block">
+				<p><strong>{{ settings.title }}</strong></p>
+				<p><small>{{ settings.tagline }}</small></p>
+				<p><small>Open source under MIT | Commit: {{ helpers.buildCommit() | safe }}</small></p>
 			</div>
+			{% include "components/c-navigation-footer.njk" %}
 		</div>
-		<div class="document__aside"></div>
+		<div class="c-footer__block">
+			<p><small>&copy; 2026 - a project by <a href="https://www.apleasantview.com/">a pleasant view</a></small></p>
 		</div>
+	</div>
 </footer>

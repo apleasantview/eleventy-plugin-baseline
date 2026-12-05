@@ -1,3 +1,5 @@
+/* Base. The page itself and running text. Elements with more to them (links,
+ * lists, code, media, headings, tables) have their own file in blocks/. */
 html,
 body {
 	color: var(--color-text);
@@ -26,81 +28,4 @@ p,
 li {
 	text-wrap: pretty;
 	letter-spacing: 0.015em;
-}
-
-a {
-	color: var(--color-accent-solid);
-	word-break: keep-all;
-
-	&:hover {
-		color: var(--color-accent-solid-hover);
-	}
-
-	&[aria-current] {
-		position: relative;
-	}
-
-	&[aria-current]::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		width: 100%;
-		height: 100%;
-		scale: 1.05 1;
-		background-color: var(--color-background-subtle);
-		border-radius: 0.1em;
-	}
-}
-
-img,
-svg {
-	height: auto;
-}
-
-ol {
-	padding: 0;
-	list-style-position: inside;
-}
-
-ul {
-	padding-inline-start: 1.5rem;
-}
-
-li + li {
-	margin-block-start: var(--space-inset-xs);
-}
-
-pre,
-code:not(pre code) {
-	background: var(--color-background-subtle);
-}
-
-pre {
-	border: 0.0625em solid var(--color-border);
-	padding: 0.5em;
-	padding-inline-end: 0.75em;
-	box-sizing: content-box;
-	overflow: auto;
-}
-
-code:not(pre code) {
-	padding-inline: 0.25em;
-	border-radius: 0.1em;
-	word-wrap: break-word;
-}
-
-details summary {
-	cursor: pointer;
-}
-
-figure,
-picture {
-	max-width: fit-content;
-}
-
-figure figcaption {
-	font-size: var(--text-size-secondary);
-	padding-block: 0.5rem;
-	text-align: center;
 }

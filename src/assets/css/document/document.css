@@ -6,6 +6,10 @@
 
 @import './animations/reveal.css';
 
+@import './blocks/links.css';
+@import './blocks/lists.css';
+@import './blocks/code.css';
+@import './blocks/media.css';
 @import './blocks/headings.css';
 @import './blocks/hr.css';
 @import './blocks/deck.css';
@@ -14,11 +18,12 @@
 @import './blocks/table.css';
 @import './blocks/details.css';
 
-@import './layout/document.css';
+@import './layout/page.css';
+@import './layout/docs.css';
+@import './layout/home.css';
 @import './layout/fluid-grid.css';
 
 @import './utils/flow.css';
-@import './utils/wrapper.css';
 @import './utils/overflow.css';
 @import './utils/label.css';
 @import './utils/viz-hidden.css';

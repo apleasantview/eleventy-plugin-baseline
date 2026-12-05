@@ -1,12 +1,11 @@
 :root {
+	/* Digital canon: one column is W/18, at most 5rem, so 18 stop at 1440. */
+	--canon-gutter: min(100vi / 18, 5rem);
+	--canon-max: 90rem;
+
 	/* Typography roles */
 	--text-lineheight-body: var(--text-lineheight-loose);
 	--text-lineheight-footer: var(--text-lineheight-tight);
-
-	/* An exception for wrapper values */
-	--wrapper-max-width: 107rem;
-	--wrapper-margin-inline: auto;
-	--wrapper-padding-inline: var(--space-inset-s);
 
 	--flow-space: var(--flow-space-s);
 	--flow-space-snug: var(--flow-space-xs);
