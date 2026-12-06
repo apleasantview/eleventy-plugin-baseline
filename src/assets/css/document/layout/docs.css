@@ -1,4 +1,4 @@
-/* Docs, integrations, release notes. Stacked, then 3 · 8 · 3 from --screen-lg. */
+/* Docs, integrations, release notes. Stacked, then sidebar, content, aside from --screen-lg. */
 .docs {
 	padding-block: var(--space-inset-xs);
 }
