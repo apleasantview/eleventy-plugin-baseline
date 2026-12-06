@@ -1,0 +1,53 @@
+/* Code block with a bar: language left, copy right. */
+.c-code {
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-card);
+	overflow: clip;
+
+	> pre[class*='language-'] {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+	}
+
+	> pre:focus-visible {
+		outline-offset: -2px;
+	}
+}
+
+.c-code__bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-block-size: var(--space-8);
+	padding-inline: var(--space-3) var(--space-1);
+	font-size: var(--text-size-muted);
+	color: var(--color-text-muted);
+	background-color: var(--color-background-subtle);
+	border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.c-code__lang {
+	margin-inline-end: auto;
+	font-family: var(--font-family-code);
+}
+
+.c-code__copy {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	min-block-size: var(--space-6);
+	min-inline-size: var(--space-6);
+	padding-inline: var(--space-2);
+	font: inherit;
+	color: var(--color-text-muted);
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var(--border-radius-control);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--color-text);
+		border-color: var(--color-border);
+	}
+}

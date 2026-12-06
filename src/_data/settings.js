@@ -61,8 +61,7 @@ export default {
 				content:
 					"var r=document.documentElement;var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){r.dataset.theme=t;r.style.colorScheme=t}else{r.style.colorScheme='light dark'}"
 			},
-			{ src: '/assets/js/index.js', defer: true },
-			{ src: '/assets/js/vendor/index.js', defer: true }
+			{ src: '/assets/js/index.js', defer: true }
 		],
 		meta: [
 			{ name: 'color-scheme', content: 'light dark' },

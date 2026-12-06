@@ -35,6 +35,18 @@ export default async function (eleventyConfig) {
 	// --- Site-specific plugins ---
 	eleventyConfig.addPlugin(syntaxHighlight, { preAttributes: { tabindex: 0 } });
 
+	// Code bar with the language; code-copy.js adds the button.
+	eleventyConfig.amendLibrary('md', (md) => {
+		const fence = md.renderer.rules.fence;
+
+		md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+			const html = fence(tokens, idx, options, env, self);
+			const lang = md.utils.escapeHtml(tokens[idx].info.trim().split(/\s+/)[0]);
+
+			return `<div class="c-code"><div class="c-code__bar"><span class="c-code__lang">${lang}</span></div>${html}</div>\n`;
+		};
+	});
+
 	// --- Collections ---
 	// Docs collection: all markdown under src/content/docs/, sorted by path
 	// so section numbering (01.tutorial/, 02.concepts/) determines order.

@@ -24,7 +24,7 @@
 	--color-neutral-950: oklch(0.2 0.012 95);
 
 	/* 🔘 Slate (cool, hue 255) — text, light-theme surfaces */
-	--color-slate-50: oklch(0.97 0.01 255);
+	--color-slate-50: oklch(0.97 0.004 255);
 	--color-slate-100: oklch(0.94 0.015 255);
 	--color-slate-200: oklch(0.88 0.02 255);
 	--color-slate-300: oklch(0.8 0.02 255);
@@ -49,11 +49,13 @@
 	--color-ink-600: oklch(0.413 0.02 255);
 	--color-ink-700: oklch(0.361 0.018 255);
 	--color-ink-800: oklch(0.319 0.017 255);
+	--color-ink-850: oklch(0.285 0.016 255); /* off the ramp: the dark twin of blue-10, a faint lift */
 	--color-ink-900: oklch(0.271 0.015 255);
 	--color-ink-950: oklch(0.246 0.015 255);
 
-	/* 🔵 Blue (hue 255) — links, primary actions. 25 sits off the ramp: the
-	 * light-theme card tint, lower chroma than 50. */
+	/* 🔵 Blue (hue 255) — links, primary actions. 10 and 25 sit off the ramp:
+	 * the light-theme section and card tints, lower chroma than 50. */
+	--color-blue-10: hsl(213.8, 100%, 98.9%);
 	--color-blue-25: oklch(0.97 0.014 255);
 	--color-blue-50: oklch(0.97 0.03 255);
 	--color-blue-100: oklch(0.94 0.05 255);

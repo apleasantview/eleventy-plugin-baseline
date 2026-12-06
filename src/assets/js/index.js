@@ -1,8 +1,10 @@
 import { themeSwitcher } from './theme-switcher';
 import { tocScrollspy } from './toc-scrollspy';
+import { codeCopy } from './code-copy';
 
 themeSwitcher();
 tocScrollspy();
+codeCopy();
 
 document.addEventListener('DOMContentLoaded', () => {
 	console.log(`Howdy!`);

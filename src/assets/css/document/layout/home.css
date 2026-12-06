@@ -114,12 +114,30 @@
 	}
 }
 
-/* Install boxes, raised. Beats Prism's background. */
-.install pre[class*='language-'] {
-	margin: 0;
-	background: var(--color-background);
+/* Install boxes: raised, the bar reduced to an icon button on the right. */
+.install .c-code {
+	position: relative;
 	border-color: var(--color-border-subtle);
-	border-radius: var(--border-radius-card);
+}
+
+.install .c-code__bar {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	background: none;
+	border: 0;
+}
+
+.install :is(.c-code__lang, .c-code__copy-text) {
+	display: none;
+}
+
+.install .c-code__status {
+	background-color: var(--color-background);
+}
+
+.install pre[class*='language-'] {
+	padding-inline-end: var(--space-12);
 }
 
 /* Prompt as generated content, so copying skips it. */
@@ -187,7 +205,7 @@
 }
 
 .section.existing-site {
-	background-color: hsl(213.8, 100%, 98.9%);
+	background-color: var(--color-background-tint);
 	padding-block: var(--space-4xl);
 }
 

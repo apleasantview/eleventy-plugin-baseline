@@ -1,6 +1,6 @@
 .c-footer {
 	background-color: var(--color-background-subtle);
-	border-top: 1px solid var(--color-border);
+	border-top: 1px solid var(--color-border-subtle);
 	padding-block-start: var(--space-inset-xs);
 	padding-block-end: var(--space-inset-xs);
 }

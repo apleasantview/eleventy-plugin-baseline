@@ -12,7 +12,8 @@
 
 .flow > h1 + *,
 .flow > h2 + *,
-.flow > h2 + pre {
+.flow > h2 + pre,
+.flow > h2 + .c-code {
 	margin-block-start: var(--flow-space-heading);
 }
 

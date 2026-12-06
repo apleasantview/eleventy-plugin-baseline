@@ -2,7 +2,6 @@
  * Based on Prism --theme-vars (MIT License).
  * Source: https://github.com/antfu/prism-theme-vars
  */
-@import 'prismjs/plugins/toolbar/prism-toolbar.css';
 
 div[class*='language-'],
 pre[class*='language-'],
@@ -197,8 +196,4 @@ code[class*='language-'] ::selection {
 	*/
 .line-highlight {
 	background: var(--prism-line-highlight-background);
-}
-
-div.code-toolbar + *:not(h2, h3, ul) {
-	margin-top: var(--space-inset-s);
 }

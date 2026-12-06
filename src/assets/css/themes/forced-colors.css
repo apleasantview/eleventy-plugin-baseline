@@ -12,6 +12,7 @@
 		/* Surfaces → the page canvas */
 		--color-background: Canvas;
 		--color-background-subtle: Canvas;
+		--color-background-tint: Canvas;
 
 		--color-surface: Canvas;
 		--color-surface-hover: Canvas;

@@ -10,7 +10,8 @@
 
 		/* Neutral family */
 		--color-background: var(--color-ink-900);
-		--color-background-subtle: var(--color-ink-950);
+		--color-background-subtle: var(--color-ink-800);
+	--color-background-tint: var(--color-ink-850);
 
 		--color-surface: var(--color-ink-800);
 		--color-surface-hover: var(--color-ink-700);
@@ -100,7 +101,8 @@
 
 	/* Neutral family */
 	--color-background: var(--color-ink-900);
-	--color-background-subtle: var(--color-ink-950);
+	--color-background-subtle: var(--color-ink-800);
+	--color-background-tint: var(--color-ink-850);
 
 	--color-surface: var(--color-ink-800);
 	--color-surface-hover: var(--color-ink-700);
