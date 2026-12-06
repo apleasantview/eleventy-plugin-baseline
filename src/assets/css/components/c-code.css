@@ -51,3 +51,13 @@
 		border-color: var(--color-border);
 	}
 }
+
+/* Copy icon, swapped for a check while "Copied" shows. */
+.c-code__icon--done,
+.c-code__copy[data-copied] .c-code__icon {
+	display: none;
+}
+
+.c-code__copy[data-copied] .c-code__icon--done {
+	display: block;
+}

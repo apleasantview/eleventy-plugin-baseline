@@ -127,8 +127,18 @@
 	border: 0;
 }
 
-.install :is(.c-code__lang, .c-code__copy-text) {
+.install .c-code__lang {
 	display: none;
+}
+
+/* Hidden from view only, so "Copy" stays in the button's name. */
+.install .c-code__copy-text {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .install .c-code__status {
