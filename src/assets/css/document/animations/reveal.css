@@ -3,7 +3,7 @@
 	animation-name: reveal-up;
 	animation-duration: var(--anim-reveal-duration);
 	animation-timing-function: var(--anim-reveal-ease);
-	animation-fill-mode: both;
+	animation-fill-mode: backwards;
 	animation-delay: calc(var(--i) * var(--anim-reveal-stagger));
 }
 
