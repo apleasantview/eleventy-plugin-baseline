@@ -8,7 +8,7 @@
 .c-footer__inner {
 	max-inline-size: var(--canon-max);
 	margin-inline: auto;
-	padding-inline: var(--canon-gutter);
+	padding-inline: var(--space-s);
 	flex-wrap: wrap;
 	gap: var(--space-gap-s);
 	align-items: flex-start;

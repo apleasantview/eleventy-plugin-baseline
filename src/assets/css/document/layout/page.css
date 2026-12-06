@@ -9,11 +9,5 @@
 	gap: var(--space-inset-xs);
 	max-inline-size: var(--canon-max);
 	margin-inline: auto;
-	padding-inline: var(--canon-gutter);
-
-	@media (--screen-lg) {
-		& {
-			padding-inline: calc(var(--canon-gutter) * 3);
-		}
-	}
+	padding-inline: var(--space-s);
 }

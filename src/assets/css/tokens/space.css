@@ -20,17 +20,19 @@
 
 /* Fluid space, generated at build time by postcss-utopia. Steps xs to 4xl, the
  * one-up pairs between them, and s-l as the one custom pair.
- * @link https://utopia.fyi/space/calculator?c=320,14,1.125,1280,16,1.125,5,2,&s=0.75,1.5|2|3|4|5|6,s-l&g=s,l,xl,12 */
+ * @link https://utopia.fyi/space/calculator?c=320,14,1.125,1280,16,1.125,5,2,&s=0.75|0.5|0.25,1.5|2|3|3.5|4|5|7,s-l|3xl-5xl&g=s,l,xl,12 */
 :root {
-	@utopia spaceScale({
-		minWidth: 320,
-		maxWidth: 1280,
-		minSize: 14,
-		maxSize: 16,
-		positiveSteps: [1.5, 2, 3, 4, 5, 6],
-		negativeSteps: [0.5, 0.75],
-		customSizes: ['s-l']
-	});
+  @utopia spaceScale({
+    minWidth: 320,
+    maxWidth: 1280,
+    minSize: 14,
+    maxSize: 16,
+    positiveSteps: [1.5, 2, 3, 3.5, 4, 5, 7],
+    negativeSteps: [0.75, 0.5, 0.25],
+    customSizes: ["s-l", "3xl-5xl"],
+    prefix: "space",
+    relativeTo: "viewport-width",
+  });
 }
 
 /* Roles */

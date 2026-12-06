@@ -4,7 +4,7 @@
 	/* ⚪ Neutral, page chrome. Surfaces and borders run warm (hue 95),
 	 * text runs cool (hue 255), as the original tokens did. */
 	--color-background: var(--color-white);
-	--color-background-subtle: var(--color-blue-25);
+	--color-background-subtle: var(--color-slate-50);
 
 	--color-surface: var(--color-slate-100);
 	--color-surface-hover: var(--color-slate-200);

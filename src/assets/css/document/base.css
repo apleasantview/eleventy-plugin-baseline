@@ -29,3 +29,7 @@ li {
 	text-wrap: pretty;
 	letter-spacing: 0.015em;
 }
+
+section {
+	padding-block: var(--space-3xs);
+}
