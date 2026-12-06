@@ -8,15 +8,17 @@
 		<div class="docs-inner">
 			{%- include "components/c-docs-toc--details.njk" %}
 			<div class="sidebar">{% include "components/c-docs-toc--sidebar.njk" %}</div>
-			<article class="content flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+			<div class="content">
 				{%- include "components/c-breadcrumbs.njk" %}
-				{%- if _pagebreak %}
-					<span class="label c-page-parts--top">Page {{ _pagebreak.number }} of {{ _pagebreak.total }}</span>
-				{%- endif %}
-				<h1>{{ title }}</h1>
-				{{ content | safe }}
-				{%- include "components/c-page-parts.njk" %}
-			</article>
+				<article class="flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+					{%- if _pagebreak %}
+						<span class="label c-page-parts--top">Page {{ _pagebreak.number }} of {{ _pagebreak.total }}</span>
+					{%- endif %}
+					<h1>{{ title }}</h1>
+					{{ content | safe }}
+					{%- include "components/c-page-parts.njk" %}
+				</article>
+			</div>
 			<div class="aside">{% include "partials/document-aside.njk" %}</div>
 			<div class="navigation">{%- include "components/" + pager + ".njk" %}</div>
 		</div>

@@ -28,11 +28,6 @@
 	grid-area: content;
 }
 
-/* Breadcrumbs sit on the title; their own padding is the gap. */
-.docs .content > .c-breadcrumbs + * {
-	margin-block-start: 0;
-}
-
 .docs .navigation {
 	grid-area: navigation;
 }

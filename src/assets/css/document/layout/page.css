@@ -26,11 +26,6 @@
 	grid-area: content;
 }
 
-/* Breadcrumbs sit on the title; their own padding is the gap. */
-.page .content > .c-breadcrumbs + * {
-	margin-block-start: 0;
-}
-
 .page .aside {
 	display: none;
 	grid-area: aside;
