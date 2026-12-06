@@ -159,6 +159,30 @@
 	display: none;
 }
 
+/* Figma's light and dark frames; light-dark() follows the theme switch. */
+.hero-illustration {
+	--hero-1: light-dark(#155fb1, #62a7fd);
+	--hero-2: light-dark(#10171f, #e7edf4);
+	--hero-3: light-dark(white, #22272e);
+	--hero-4: light-dark(#4e5661, #788291);
+	--hero-5: light-dark(#b5bfcb, #373e47);
+	--hero-6: light-dark(black, #e7edf4);
+	--hero-7: light-dark(#1c4913, #e7edf4);
+	--hero-8: light-dark(#222222, #e7edf4);
+	--hero-9: light-dark(white, #1c2128);
+
+	svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+}
+
+/* Fills the cut-out letters with the browser's paper (--hero-3). */
+.hero-logo__backing {
+	fill: var(--hero-3);
+}
+
 /* Intro: label, heading and lead. */
 .home :is(.intro, hgroup) {
 	display: flex;

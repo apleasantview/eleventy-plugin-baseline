@@ -40,7 +40,7 @@ npm create eleventy-baseline my-site
 
 </div>
 
-<div class="hero-illustration"><img src="/hero-illustration.png" alt="" width="660" height="370"></div>
+<div class="hero-illustration">{% include "illustrations/hero.svg" %}</div>
 
 </div>
 

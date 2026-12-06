@@ -55,5 +55,13 @@
 		--anim-reveal-ease: cubic-bezier(0.2, 0, 0, 1);
 		--anim-reveal-duration: 600ms;
 		--anim-reveal-stagger: 100ms;
+
+		--anim-land-distance: 0.75rem; /* how far above it starts */
+		--anim-land-delay: 300ms; /* lets the hero fade in first */
+		--anim-land-duration: 1200ms;
+		--anim-land-stagger: 80ms;
+
+		/* Damped spring: about 13% past the mark, a 2% dip back, then still. */
+		--anim-spring-ease: linear(0, 0.094 4.2%, 0.306 8.3%, 0.552 12.5%, 0.775 16.7%, 0.946 20.8%, 1.057 25%, 1.113 29.2%, 1.126 33.3%, 1.113 37.5%, 1.085 41.7%, 1.054 45.8%, 1.026 50%, 1.005 54.2%, 0.992 58.3%, 0.985 62.5%, 0.984 66.7%, 0.986 70.8%, 0.99 75%, 0.994 79.2%, 0.997 83.3%, 1 87.5%, 1.001 91.7%, 1.002 95.8%, 1);
 	}
 }

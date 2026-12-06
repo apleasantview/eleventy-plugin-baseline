@@ -1,10 +1,12 @@
 import { themeSwitcher } from './theme-switcher';
 import { tocScrollspy } from './toc-scrollspy';
 import { codeCopy } from './code-copy';
+import { heroLanding } from './hero-landing';
 
 themeSwitcher();
 tocScrollspy();
 codeCopy();
+heroLanding();
 
 document.addEventListener('DOMContentLoaded', () => {
 	console.log(`Howdy!`);
