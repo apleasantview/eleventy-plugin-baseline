@@ -5,5 +5,5 @@
 {%- set siblings = collections.docs | siblings(navUrl) %}
 {%- if siblings.previous %}{% set previous = { url: siblings.previous.url, title: siblings.previous.data.title } %}{% endif %}
 {%- if siblings.next %}{% set next = { url: siblings.next.url, title: siblings.next.data.title } %}{% endif %}
-{%- set pagerLabel = "Documentation" %}
+{%- set pagerLabel = "Docs" %}
 {%- include "components/c-pager.njk" %}

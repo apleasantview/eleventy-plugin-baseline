@@ -1,7 +1,7 @@
 export default {
 	en: {
 		main: [
-			{ label: 'Documentation', url: '/docs/' },
+			{ label: 'Docs', url: '/docs/' },
 			{ label: 'Release notes', url: '/release-notes/' },
 			{ label: 'About', url: '/about/' }
 		],
@@ -13,7 +13,7 @@ export default {
 			{
 				label: 'Project',
 				items: [
-					{ label: 'Documentation', url: '/docs/' },
+					{ label: 'Docs', url: '/docs/' },
 					{ label: 'About', url: '/about/' },
 					{ label: 'Release notes', url: '/release-notes/' },
 					{ label: 'FAQ', url: '/faq/' },
@@ -49,7 +49,7 @@ export default {
 
 	nl: {
 		main: [
-			{ label: 'Documentatie', url: '/docs/' },
+			{ label: 'Docs', url: '/docs/' },
 			{ label: 'Release notes', url: '/release-notes/' },
 			{ label: 'Over', url: '/nl/about/' }
 		],
@@ -58,7 +58,7 @@ export default {
 			{
 				label: 'Project',
 				items: [
-					{ label: 'Documentatie', url: '/docs/' },
+					{ label: 'Docs', url: '/docs/' },
 					{ label: 'Over', url: '/nl/about/' },
 					{ label: 'Releasenotes', url: '/release-notes/' },
 					{ label: 'FAQ', url: '/faq/' },
@@ -92,7 +92,7 @@ export default {
 
 	fr: {
 		main: [
-			{ label: 'Documentation', url: '/docs/' },
+			{ label: 'Docs', url: '/docs/' },
 			{ label: 'Release notes', url: '/release-notes/' },
 			{ label: 'À propos', url: '/fr/about/' }
 		],
@@ -101,7 +101,7 @@ export default {
 			{
 				label: 'Projet',
 				items: [
-					{ label: 'Documentation', url: '/docs/' },
+					{ label: 'Docs', url: '/docs/' },
 					{ label: 'À propos', url: '/fr/about/' },
 					{ label: 'Notes de version', url: '/release-notes/' },
 					{ label: 'FAQ', url: '/faq/' },
