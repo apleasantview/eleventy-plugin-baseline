@@ -1,4 +1,3 @@
-/* Previous and next. The whole block is the link; the title carries the underline. */
 .c-pager {
 	display: flex;
 	flex-wrap: wrap;

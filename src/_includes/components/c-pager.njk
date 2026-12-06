@@ -1,5 +1,4 @@
-{#- Previous and next in a sequence. Set `previous` and `next` ({ url, title }) and
-	`pagerLabel` before including; the c-pager--* files say where they come from. -#}
+{#- Expects `previous` and `next` ({ url, title }) and `pagerLabel`; see c-pager--*. -#}
 {%- if previous or next %}
 	<nav class="c-pager" aria-label="{{ pagerLabel }}">
 		{%- if previous %}
