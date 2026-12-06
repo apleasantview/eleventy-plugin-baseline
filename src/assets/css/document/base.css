@@ -34,6 +34,11 @@ section {
 	padding-block: var(--space-3xs);
 }
 
+.section-inner {
+	padding-inline: var(--space-s-l);
+	box-sizing: content-box;
+}
+
 main {
 	padding-block: var(--space-xs);
 }
