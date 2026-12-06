@@ -33,3 +33,7 @@ li {
 section {
 	padding-block: var(--space-3xs);
 }
+
+main {
+	padding-block: var(--space-xs);
+}
