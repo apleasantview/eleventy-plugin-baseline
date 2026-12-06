@@ -1,0 +1,18 @@
+{#- Previous and next in a sequence. Set `previous` and `next` ({ url, title }) and
+	`pagerLabel` before including; the c-pager--* files say where they come from. -#}
+{%- if previous or next %}
+	<nav class="c-pager" aria-label="{{ pagerLabel }}">
+		{%- if previous %}
+			<a class="c-pager__link c-pager__link--prev" href="{{ previous.url }}" rel="prev">
+				<span class="c-pager__label">Previous</span>
+				<span class="c-pager__title">{{ previous.title }}</span>
+			</a>
+		{%- endif %}
+		{%- if next %}
+			<a class="c-pager__link c-pager__link--next" href="{{ next.url }}" rel="next">
+				<span class="c-pager__label">Next</span>
+				<span class="c-pager__title">{{ next.title }}</span>
+			</a>
+		{%- endif %}
+	</nav>
+{%- endif %}

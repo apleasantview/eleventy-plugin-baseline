@@ -1,0 +1,30 @@
+/* Previous and next. The whole block is the link; the title carries the underline. */
+.c-pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-inset-s);
+	margin-block-start: var(--space-inset-s);
+	padding-block: var(--space-inset-s);
+	border-top: 1px solid var(--color-border);
+}
+
+.c-pager__link {
+	display: flex;
+	flex-direction: column;
+	padding-inline: var(--space-inset-3xs);
+	text-decoration: none;
+}
+
+.c-pager__link--next {
+	margin-inline-start: auto;
+	text-align: end;
+}
+
+.c-pager__label {
+	font-size: var(--text-size-muted);
+	color: var(--color-text-muted);
+}
+
+.c-pager__title {
+	text-decoration: underline;
+}

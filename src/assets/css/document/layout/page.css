@@ -1,4 +1,4 @@
-/* Simple pages. The middle twelve columns from --screen-lg. */
+/* Simple pages. Stacked, then the docs grid from --screen-lg: empty, content, on this page. */
 .page {
 	padding-block: var(--space-inset-xs) var(--space-inset-s);
 }
@@ -10,4 +10,46 @@
 	max-inline-size: var(--canon-max);
 	margin-inline: auto;
 	padding-inline: var(--space-s);
+
+	@media (--screen-lg) {
+		& {
+			display: grid;
+			grid-template-columns: minmax(0, 3.2fr) minmax(0, 10fr) minmax(0, 3.2fr);
+			grid-template-areas:
+				'. breadcrumbs .'
+				'. content aside';
+			column-gap: var(--space-xl);
+			align-items: start;
+		}
+	}
+}
+
+.page .breadcrumbs {
+	grid-area: breadcrumbs;
+}
+
+.page .content {
+	grid-area: content;
+}
+
+/* On this page, as on the docs: hidden until there is room, then sticky. */
+.page .aside {
+	display: none;
+	grid-area: aside;
+
+	@media (--screen-lg) {
+		& {
+			display: block;
+			position: sticky;
+			top: var(--space-inset-l);
+			max-height: calc(95vh - 6rem);
+			overflow-y: auto;
+			scrollbar-width: thin;
+		}
+	}
+
+	> aside {
+		margin-block: var(--space-inset-3xs);
+		padding-block: var(--space-inset-s);
+	}
 }

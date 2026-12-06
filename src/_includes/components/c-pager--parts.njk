@@ -1,0 +1,9 @@
+{#- The parts of a split page (integrations). Part one is labelled "Introduction". -#}
+{%- if _pagebreak.previous %}
+	{%- set label = "Introduction" if _pagebreak.previous.number == 1 else _pagebreak.previous.label %}
+	{%- set previous = { url: _pagebreak.previous.url, title: label } %}
+{%- endif %}
+{%- if _pagebreak.next %}{% set next = { url: _pagebreak.next.url, title: _pagebreak.next.label } %}{% endif %}
+{%- set pagerLabel = "Parts of this page" %}
+{%- include "components/c-pager.njk" %}
+{%- include "components/c-page-parts.njk" %}

@@ -1,7 +1,7 @@
 {% extends "layouts/base.njk" %}
 
-{#- Docs, integrations, release notes. Set `docsNav` in directory data for the prev/next nav. -#}
-{%- set docsNav = docsNav or "c-docs-nav" %}
+{#- Docs, integrations, release notes. Set `pager` in directory data to pick the c-pager--* source. -#}
+{%- set pager = pager or "c-pager--docs" %}
 
 {%- block content %}
 	<div class="docs">
@@ -18,7 +18,7 @@
 				{%- include "components/c-page-parts.njk" %}
 			</article>
 			<div class="aside">{% include "partials/document-aside.njk" %}</div>
-			<div class="navigation">{%- include "components/" + docsNav + ".njk" %}</div>
+			<div class="navigation">{%- include "components/" + pager + ".njk" %}</div>
 		</div>
 	</div>
 {%- endblock %}

@@ -1,0 +1,9 @@
+{#- Docs pages, in collection order. A split page joins the collection once, at its
+	first url, so every part navigates as the whole document does. See the `siblings`
+	filter for why the built-in getPreviousCollectionItem is not used. -#}
+{%- set navUrl = _pagebreak.parts[0].url if _pagebreak else page.url %}
+{%- set siblings = collections.docs | siblings(navUrl) %}
+{%- if siblings.previous %}{% set previous = { url: siblings.previous.url, title: siblings.previous.data.title } %}{% endif %}
+{%- if siblings.next %}{% set next = { url: siblings.next.url, title: siblings.next.data.title } %}{% endif %}
+{%- set pagerLabel = "Documentation" %}
+{%- include "components/c-pager.njk" %}
