@@ -3,8 +3,8 @@
 {%- block content %}
 	<div class="page">
 		<div class="page-inner">
-			<div class="breadcrumbs">{% include "components/c-breadcrumbs.njk" %}</div>
 			<article class="content flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+				{%- include "components/c-breadcrumbs.njk" %}
 				<h1>{{ title }}</h1>
 				{{ content | safe }}
 			</article>

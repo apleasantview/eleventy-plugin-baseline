@@ -16,7 +16,6 @@
 			display: grid;
 			grid-template-columns: minmax(0, 3.2fr) minmax(0, 10fr) minmax(0, 3.2fr);
 			grid-template-areas:
-				'. breadcrumbs .'
 				'sidebar content aside'
 				'. navigation .';
 			column-gap: var(--space-xl);
@@ -25,12 +24,13 @@
 	}
 }
 
-.docs .breadcrumbs {
-	grid-area: breadcrumbs;
-}
-
 .docs .content {
 	grid-area: content;
+}
+
+/* Breadcrumbs sit on the title; their own padding is the gap. */
+.docs .content > .c-breadcrumbs + * {
+	margin-block-start: 0;
 }
 
 .docs .navigation {

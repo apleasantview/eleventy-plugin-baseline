@@ -15,24 +15,22 @@
 		& {
 			display: grid;
 			grid-template-columns: minmax(0, 3.2fr) minmax(0, 10fr) minmax(0, 3.2fr);
-			grid-template-areas:
-				'. breadcrumbs .'
-				'. content aside';
+			grid-template-areas: '. content aside';
 			column-gap: var(--space-xl);
 			align-items: start;
 		}
 	}
 }
 
-.page .breadcrumbs {
-	grid-area: breadcrumbs;
-}
-
 .page .content {
 	grid-area: content;
 }
 
-/* On this page, as on the docs: hidden until there is room, then sticky. */
+/* Breadcrumbs sit on the title; their own padding is the gap. */
+.page .content > .c-breadcrumbs + * {
+	margin-block-start: 0;
+}
+
 .page .aside {
 	display: none;
 	grid-area: aside;

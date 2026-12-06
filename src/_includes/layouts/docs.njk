@@ -7,9 +7,9 @@
 	<div class="docs">
 		<div class="docs-inner">
 			{%- include "components/c-docs-toc--details.njk" %}
-			<div class="breadcrumbs">{% include "components/c-breadcrumbs.njk" %}</div>
 			<div class="sidebar">{% include "components/c-docs-toc--sidebar.njk" %}</div>
 			<article class="content flow" {% if not baselineExcludeFromGraph %}data-pagefind-body{% endif %}>
+				{%- include "components/c-breadcrumbs.njk" %}
 				{%- if _pagebreak %}
 					<span class="label c-page-parts--top">Page {{ _pagebreak.number }} of {{ _pagebreak.total }}</span>
 				{%- endif %}
