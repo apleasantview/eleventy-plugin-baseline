@@ -32,5 +32,8 @@ export function tocScrollspy() {
 	};
 
 	update();
-	addEventListener('scroll', update, { passive: true });
+
+	// Fires as a heading's top crosses the line, not on every scroll.
+	const observer = new IntersectionObserver(update, { rootMargin: `-${LINE}px 0px 0px 0px`, threshold: 1 });
+	targets.forEach((el) => el && observer.observe(el));
 }
