@@ -45,6 +45,22 @@ describe('buildSectionLabelIndex', () => {
 		expect(index).toEqual({});
 	});
 
+	it('labels a section by its current crumb rather than its seo title', () => {
+		const index = buildSectionLabelIndex({
+			'/docs/': {
+				url: '/docs/',
+				section: ['docs'],
+				title: 'Documentation',
+				breadcrumbs: [
+					{ label: 'Home', url: '/' },
+					{ label: 'Docs', url: '/docs/', current: true }
+				]
+			}
+		});
+
+		expect(index['/docs/']).toBe('Docs');
+	});
+
 	it('skips nodes with no title, section or url', () => {
 		expect(
 			buildSectionLabelIndex({
@@ -87,12 +103,7 @@ describe('relabelBreadcrumbs', () => {
 		const set = trail();
 		relabelBreadcrumbs(set, { '/docs/module/head/': 'Overwritten' });
 
-		expect(set['/docs/module/head/'].breadcrumbs.map((c) => c.label)).toEqual([
-			'Home',
-			'Docs',
-			'Module',
-			'head'
-		]);
+		expect(set['/docs/module/head/'].breadcrumbs.map((c) => c.label)).toEqual(['Home', 'Docs', 'Module', 'head']);
 	});
 
 	it('survives nodes with no trail', () => {

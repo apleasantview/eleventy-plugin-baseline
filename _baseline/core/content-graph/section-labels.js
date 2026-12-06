@@ -1,20 +1,24 @@
 /**
- * Build a URL-keyed index of section labels: the title each section index
+ * Build a URL-keyed index of section labels: the label each section index
  * page gives itself. A node is its own section's index page when its URL is
  * the URL its section path builds to, so `/docs/` with `section: ['docs']`
  * qualifies and `/docs/module/head/` does not.
  *
+ * The label is the page's own current crumb; `node.title` prefers `seo.title`,
+ * so it is only the fallback.
+ *
  * Keyed by URL rather than section path so a translated section (`/nl/docs/`)
  * is its own entry, with no language argument needed here.
  *
- * @param {Record<string, {url?: string, section?: string[], title?: string}>} nodes
+ * @param {Record<string, {url?: string, section?: string[], title?: string, breadcrumbs?: Array<{label?: string, current?: boolean}>}>} nodes
  * @returns {Record<string, string>} crumb URL to label
  */
 export function buildSectionLabelIndex(nodes) {
 	const index = {};
 
 	for (const node of Object.values(nodes ?? {})) {
-		const { url, section, title } = node ?? {};
+		const { url, section, breadcrumbs } = node ?? {};
+		const title = breadcrumbs?.find((crumb) => crumb.current)?.label ?? node?.title;
 		if (!url || !title || !section?.length) continue;
 
 		// `root` names no directory, and is skipped when the trail is built too.

@@ -151,6 +151,27 @@ describe('slug index registration', () => {
 	});
 });
 
+describe('entry titles', () => {
+	it('gives the breadcrumb the title and leaves seo.title to the entry', () => {
+		const build = createPageContext({
+			scope: { values: new Map() },
+			slugIndex: null,
+			settings: { url: 'https://www.example.com' },
+			runtime: {},
+			options: {}
+		});
+		const { entry } = build({
+			page: { url: '/docs/', fileSlug: 'docs' },
+			section: ['docs'],
+			title: 'Docs',
+			seo: { title: 'Documentation' }
+		});
+
+		expect(entry.title).toBe('Documentation');
+		expect(entry.breadcrumbs.at(-1)).toMatchObject({ label: 'Docs', current: true });
+	});
+});
+
 describe('applyTitleTemplate', () => {
 	it('replaces %s with the page title', () => {
 		expect(applyTitleTemplate('%s', { title: 'About' })).toBe('About');

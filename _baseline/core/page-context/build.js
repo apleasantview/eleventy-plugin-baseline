@@ -277,7 +277,8 @@ export function createPageContext({ scope, slugIndex, settings, runtime, options
 			breadcrumbs: buildBreadcrumbs({
 				section,
 				url: data?.page?.url,
-				title: data?.seo?.title ?? data?.title,
+				// Navigation, not search: `seo.title` stays in <title> and meta.
+				title: data?.title ?? data?.seo?.title,
 				lang: data?.page?.lang,
 				isDefaultLang: data?.page?.isDefaultLang,
 				homeLabel: settings.languages?.[data?.page?.lang]?.homeLabel,
