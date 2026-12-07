@@ -245,12 +245,18 @@ function dedupeAll(nodes) {
 	return [...dedupedMetas, ...dedupedLinks, ...others];
 }
 
+// capo puts color-scheme with the ordinary metas, below the stylesheets. It
+// has to come before them to paint the canvas on a cold load.
+function weigh(node) {
+	if (!adapter.isElement(node)) return ElementWeights.OTHER;
+	if (node.tag === 'meta' && adapter.getAttribute(node, 'name')?.toLowerCase() === 'color-scheme') {
+		return ElementWeights.META;
+	}
+	return getWeight(node, adapter);
+}
+
 function capoSort(nodes) {
-	const weighted = nodes.map((node, i) => ({
-		node,
-		i,
-		weight: adapter.isElement(node) ? getWeight(node, adapter) : ElementWeights.OTHER
-	}));
+	const weighted = nodes.map((node, i) => ({ node, i, weight: weigh(node) }));
 	weighted.sort((a, b) => b.weight - a.weight || a.i - b.i);
 
 	return weighted.map((w) => w.node);

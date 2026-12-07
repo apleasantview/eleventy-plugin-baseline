@@ -266,6 +266,23 @@ describe('renderHead', () => {
 		expect(charsetIdx).toBeGreaterThanOrEqual(0);
 		expect(charsetIdx).toBeLessThan(scriptIdx);
 	});
+
+	it('puts color-scheme ahead of the stylesheets', () => {
+		const nodes = nodesOf(
+			runHead(
+				makeSeeds({
+					head: {
+						link: [{ rel: 'stylesheet', href: '/a.css' }],
+						meta: [{ name: 'color-scheme', content: 'light dark' }]
+					}
+				})
+			)
+		);
+		const schemeIdx = nodes.findIndex((n) => n.tag === 'meta' && n.attrs?.name === 'color-scheme');
+		const styleIdx = nodes.findIndex((n) => n.tag === 'link' && n.attrs?.rel === 'stylesheet');
+		expect(schemeIdx).toBeGreaterThanOrEqual(0);
+		expect(schemeIdx).toBeLessThan(styleIdx);
+	});
 });
 
 // The fold runs in the same plugin, after the placeholder has become a real
