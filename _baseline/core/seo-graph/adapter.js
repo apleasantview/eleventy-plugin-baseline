@@ -106,8 +106,13 @@ export function assembleSchemaGraph(data, dates = {}) {
 
 	const lang = node?.lang || data.page?.lang || data.lang || resolveDefault(settings).lang;
 	const locale = resolveLocale(node, data, settings, lang);
-	const siteName = settings.languages?.[lang]?.title || settings.title;
 	const multilang = data._baseline?.features?.multilang;
+
+	// One WebSite @id on every page, so one name on every page. The language
+	// titles that differ from it ride along as alternateName.
+	const siteName = settings.title || settings.languages?.[resolveDefault(settings).lang]?.title;
+	const languageTitles = multilang && settings.languages ? Object.values(settings.languages).map((l) => l?.title) : [];
+	const alternateName = [...new Set(languageTitles)].filter((title) => title && title !== siteName);
 
 	const personUrl = schema?.person?.url || siteUrl;
 	const ids = makeIds({ siteUrl, personUrl });
@@ -157,6 +162,7 @@ export function assembleSchemaGraph(data, dates = {}) {
 		{
 			url: siteUrl,
 			name: siteName,
+			...(alternateName.length ? { alternateName } : {}),
 			publisher: primaryRef,
 			inLanguage: multilang && settings.languages ? Object.keys(settings.languages) : undefined
 		},

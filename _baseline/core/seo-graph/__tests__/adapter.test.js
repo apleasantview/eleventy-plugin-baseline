@@ -51,6 +51,35 @@ describe('dependency-discovery guard', () => {
 	});
 });
 
+describe('WebSite name in multilingual', () => {
+	const multilingual = (page) =>
+		bag({
+			settings: {
+				url: siteUrl,
+				title: 'My Site',
+				defaultLanguage: 'en',
+				languages: { en: { title: 'My Site' }, nl: { title: 'Mijn site' } }
+			},
+			page,
+			_baseline: { features: { multilang: true } }
+		});
+
+	it('keeps one name on every language, with the others as alternateName', () => {
+		const en = one(assembleSchemaGraph(multilingual({ url: '/about/', lang: 'en' })), 'WebSite');
+		const nl = one(assembleSchemaGraph(multilingual({ url: '/nl/over/', lang: 'nl' })), 'WebSite');
+
+		expect(nl['@id']).toBe(en['@id']);
+		expect(en.name).toBe('My Site');
+		expect(nl.name).toBe('My Site');
+		expect(nl.alternateName).toEqual(['Mijn site']);
+	});
+
+	it('adds no alternateName when the titles match', () => {
+		const graph = assembleSchemaGraph(bag({ _baseline: { features: { multilang: true } } }));
+		expect(one(graph, 'WebSite')).not.toHaveProperty('alternateName');
+	});
+});
+
 describe('identity model (Organization-or-Person, with floor)', () => {
 	// Rule: the primary entity is the WebSite publisher — Organization first.
 	it('makes a configured Organization the WebSite publisher', () => {
