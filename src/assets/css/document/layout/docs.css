@@ -10,6 +10,7 @@
 	max-inline-size: var(--canon-max);
 	margin-inline: auto;
 	padding-inline: var(--space-s);
+	box-sizing: content-box;
 
 	@media (--screen-lg) {
 		& {
