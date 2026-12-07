@@ -58,7 +58,7 @@
   },
   "private": true,
   "dependencies": {
-    "@11ty/eleventy": "3.1.7",
+    "@11ty/eleventy": "3.1.8",
     "@11ty/eleventy-img": "^7.0.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@jdevalk/seo-graph-core": "^0.7.0",
@@ -94,6 +94,6 @@
   },
   "allowScripts": {
     "sharp@0.33.5": true,
-    "esbuild@0.28.2": true
+    "esbuild@0.28.1": true
   }
 }
