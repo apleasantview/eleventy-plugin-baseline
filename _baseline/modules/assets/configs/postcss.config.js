@@ -6,13 +6,14 @@ import cssnano from 'cssnano'; // Import cssnano for minification
 /**
  * Build the bundled fallback PostCSS config.
  *
- * Built on call rather than on import: `ELEVENTY_ENV` comes from the consuming
- * project's environment, which is not loaded yet when this module is imported.
+ * Built on call rather than on import: the mode is resolved by the plugin,
+ * after this module is imported.
  *
+ * @param {string} [mode] - The resolved `options.mode`.
  * @returns {{ map: boolean, plugins: import('postcss').AcceptedPlugin[] }}
  */
-export default function buildFallbackPostCSSConfig() {
-	const isProd = process.env.ELEVENTY_ENV === 'production';
+export default function buildFallbackPostCSSConfig(mode) {
+	const isProd = mode === 'production';
 	const plugins = [
 		postcssImportExtGlob,
 		postcssImport,

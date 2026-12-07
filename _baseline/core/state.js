@@ -108,8 +108,22 @@ function resolveDateSources(list, defaults) {
 	return list.flatMap((token) => (token === ':default' ? defaults : token));
 }
 
+/**
+ * Resolve the mode: `options.mode`, then ELEVENTY_ENV, then the run mode.
+ * Eleventy sets ELEVENTY_RUN_MODE before it loads the config file.
+ *
+ * @param {{ mode?: string }} options
+ * @param {Record<string, string | undefined>} env - Pass `process.env`.
+ * @returns {string}
+ */
+export function resolveMode(options, env) {
+	const optionMode = typeof options.mode === 'string' ? options.mode : undefined;
+	return optionMode || env.ELEVENTY_ENV || (env.ELEVENTY_RUN_MODE === 'build' ? 'production' : 'development');
+}
+
 export function deriveBaselineState(settings, options, { mode } = {}) {
-	const isDev = mode === 'development';
+	const isDev = mode !== 'production';
+	const navigator = options.navigator ?? isDev;
 
 	const resolvedSettings = {
 		title: settings.title,
@@ -128,14 +142,16 @@ export function deriveBaselineState(settings, options, { mode } = {}) {
 	const resolvedOptions = {
 		// Quiet by default: the banner, the version line and one module summary,
 		// and nothing else. `verbose: true` opts into the full narrative.
+		mode,
 		verbose: options.verbose ?? false,
 		// `verbose: false` is a stronger statement than saying nothing. Absent
 		// means "the default is fine"; an explicit false means "be quiet", and
 		// that includes the three lines the default still prints.
 		silent: options.verbose === false,
 		multilang: options.multilingual ?? false,
-		sitemap: options.sitemap ?? options.enableSitemapTemplate ?? true,
-		navigator: options.navigator ?? options.enableNavigatorTemplate ?? isDev,
+		sitemap: options.sitemap ?? true,
+		navigator:
+			navigator && typeof navigator === 'object' ? { ...navigator, template: navigator.template ?? isDev } : navigator,
 		head: {
 			titleSeparator: options.head?.titleSeparator,
 			titleTemplate: options.head?.titleTemplate,
@@ -145,7 +161,7 @@ export function deriveBaselineState(settings, options, { mode } = {}) {
 		// keys are read, so rebuilding it here dropped every one not named.
 		assets: {
 			...(options.assets ?? {}),
-			esbuild: options.assets?.esbuild ?? options.assetsESBuild ?? {}
+			esbuild: options.assets?.esbuild ?? {}
 		},
 		dates: {
 			datePublished: resolveDateSources(options.dates?.datePublished, DEFAULT_SOURCES.datePublished),

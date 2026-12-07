@@ -125,7 +125,7 @@ export function assetsCore(eleventyConfig, moduleContext) {
 				directory: cssDirectory,
 				basename: 'index.css',
 				entryPoints: declaredCssEntries,
-				compile: (inputPath) => assetsPostCSS(inputPath)
+				compile: (inputPath) => assetsPostCSS(inputPath, options.mode)
 			},
 			{
 				directory: jsDirectory,
@@ -253,7 +253,7 @@ export function assetsCore(eleventyConfig, moduleContext) {
 			}
 
 			// See the js guard above: the index already holds this in a build.
-			return async () => assetIndex.getByInput(inputPath)?.content ?? assetsPostCSS(inputPath);
+			return async () => assetIndex.getByInput(inputPath)?.content ?? assetsPostCSS(inputPath, options.mode);
 		}
 	});
 
@@ -264,7 +264,7 @@ export function assetsCore(eleventyConfig, moduleContext) {
 	// and the tag's attributes belong to whoever emits the tag. PostCSS takes no
 	// per-call options, so `attributes` is the whole bag here.
 	eleventyConfig.addAsyncFilter('inlinePostCSS', async function (inputPath, opts = {}) {
-		const css = await assetsPostCSS(inputPath);
+		const css = await assetsPostCSS(inputPath, options.mode);
 		return `<style${renderAttributes(opts.attributes)}>${css}</style>`;
 	});
 }

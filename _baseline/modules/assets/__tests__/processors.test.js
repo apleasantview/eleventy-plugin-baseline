@@ -5,6 +5,8 @@ import path from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import assetsESbuild from '../processors/esbuild-process.js';
 import assetsPostCSS from '../processors/postcss-process.js';
+import cssnano from 'cssnano';
+import buildFallbackPostCSSConfig from '../configs/postcss.config.js';
 
 // A path that cannot be read is the cheapest way into the failure branch, and
 // it is also a real case: an entry point named in `settings.head` that nothing
@@ -70,6 +72,22 @@ describe('asset processors on failure', () => {
 		await withRunMode(undefined, async () => {
 			await expect(assetsPostCSS(MISSING)).resolves.toBe('/* Error processing CSS */');
 		});
+	});
+});
+
+describe('fallback PostCSS config', () => {
+	const hasCssnano = (config) => config.plugins.includes(cssnano);
+
+	it('minifies in production only, and maps otherwise', () => {
+		const production = buildFallbackPostCSSConfig('production');
+		expect(hasCssnano(production)).toBe(true);
+		expect(production.map).toBe(false);
+
+		for (const mode of ['development', 'staging', undefined]) {
+			const config = buildFallbackPostCSSConfig(mode);
+			expect(hasCssnano(config)).toBe(false);
+			expect(config.map).toBe(true);
+		}
 	});
 });
 

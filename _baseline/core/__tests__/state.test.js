@@ -1,8 +1,59 @@
 import { describe, it, expect } from 'vitest';
-import { deriveBaselineState, etcZoneOffset } from '../state.js';
+import { deriveBaselineState, etcZoneOffset, resolveMode } from '../state.js';
 
 const derive = (settings) => deriveBaselineState(settings, {}, {}).settings;
 const deriveOptions = (options) => deriveBaselineState({}, options, {}).options;
+
+describe('resolveMode', () => {
+	it('takes options.mode first', () => {
+		expect(resolveMode({ mode: 'staging' }, { ELEVENTY_ENV: 'production', ELEVENTY_RUN_MODE: 'build' })).toBe(
+			'staging'
+		);
+	});
+
+	it('skips an options.mode that is not a string', () => {
+		expect(resolveMode({ mode: true }, { ELEVENTY_RUN_MODE: 'build' })).toBe('production');
+	});
+
+	it('falls back to ELEVENTY_ENV', () => {
+		expect(resolveMode({}, { ELEVENTY_ENV: 'development', ELEVENTY_RUN_MODE: 'build' })).toBe('development');
+	});
+
+	it('falls back to the run mode: a build is production, the rest development', () => {
+		expect(resolveMode({}, { ELEVENTY_RUN_MODE: 'build' })).toBe('production');
+		expect(resolveMode({}, { ELEVENTY_RUN_MODE: 'serve' })).toBe('development');
+		expect(resolveMode({}, { ELEVENTY_RUN_MODE: 'watch' })).toBe('development');
+		expect(resolveMode({}, {})).toBe('development');
+	});
+});
+
+describe('deriveBaselineState — options.mode', () => {
+	const derived = (options, mode) => deriveBaselineState({}, options, { mode }).options;
+
+	it('carries the resolved mode', () => {
+		expect(derived({}, 'staging').mode).toBe('staging');
+	});
+
+	it('turns the navigator on unless the mode is production', () => {
+		expect(derived({}, 'development').navigator).toBe(true);
+		expect(derived({}, 'staging').navigator).toBe(true);
+		expect(derived({}, 'production').navigator).toBe(false);
+	});
+
+	it('lets an explicit navigator win over the mode', () => {
+		expect(derived({ navigator: false }, 'development').navigator).toBe(false);
+		expect(derived({ navigator: true }, 'production').navigator).toBe(true);
+	});
+
+	it('resolves the page default inside the object form', () => {
+		expect(derived({ navigator: { inspectorDepth: 2 } }, 'development').navigator).toEqual({
+			inspectorDepth: 2,
+			template: true
+		});
+		expect(derived({ navigator: { inspectorDepth: 2 } }, 'production').navigator.template).toBe(false);
+		expect(derived({ navigator: { template: false } }, 'development').navigator.template).toBe(false);
+	});
+});
 
 describe('deriveBaselineState — settings.url', () => {
 	it('keeps an absolute http(s) URL', () => {
@@ -123,9 +174,8 @@ describe('deriveBaselineState — media.image', () => {
 describe('deriveBaselineState — options.assets', () => {
 	const assets = (options) => deriveOptions(options).assets;
 
-	it('resolves esbuild options, with the legacy alias', () => {
+	it('resolves esbuild options', () => {
 		expect(assets({ assets: { esbuild: { minify: false } } }).esbuild).toEqual({ minify: false });
-		expect(assets({ assetsESBuild: { target: 'es2018' } }).esbuild).toEqual({ target: 'es2018' });
 		expect(assets({}).esbuild).toEqual({});
 	});
 

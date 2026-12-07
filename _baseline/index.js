@@ -7,9 +7,8 @@ import { eleventyImageOnRequestDuringServePlugin } from '@11ty/eleventy-img';
 import markdownItAttrs from 'markdown-it-attrs';
 
 import { createLogger, printBannerOnce } from './core/logging/index.js';
-import { isLegacyShape, normalizeLegacyShape } from './core/back-compat/options.js';
 import { optionsSchema, settingsSchema } from './core/schema.js';
-import { deriveBaselineState, etcZoneOffset } from './core/state.js';
+import { deriveBaselineState, etcZoneOffset, resolveMode } from './core/state.js';
 import { runPrepass } from './core/content-graph/index.js';
 import { isPrepassConfig } from './core/prepass-channel.js';
 import { gitAvailability } from './core/dates/index.js';
@@ -82,7 +81,7 @@ let contentGraph = null;
  *   uniform module context to each module. No feature behaviour lives here.
  *
  * Lifecycle:
- *   build-time → legacy-shape detection, state computation, virtual dir
+ *   build-time → state computation, virtual dir
  *                registration, store and page-context registration, module
  *                wiring
  *
@@ -92,8 +91,7 @@ let contentGraph = null;
  *   inference, and registration order in one auditable place.
  *
  * Scope:
- *   Owns the legacy-shape compatibility shim, state computation, runtime
- *   store creation, page-context registration, and the module registry.
+ *   Owns state computation, runtime store creation, page-context registration, and the module registry.
  *   Does not own any feature behaviour; modules implement that.
  *
  * Data flow:
@@ -107,9 +105,6 @@ let contentGraph = null;
  * @param {import('./core/types.js').BaselineOptions} [options]
  */
 export default function baseline(settings = {}, options = {}) {
-	// Baseline no longer loads `.env` itself.
-	const mode = process.env.ELEVENTY_ENV;
-
 	// Set by the initializer below, so the logging helpers can read Eleventy's
 	// quiet mode and which pass this is. Neither is available in this scope
 	// until the plugin runs.
@@ -129,14 +124,6 @@ export default function baseline(settings = {}, options = {}) {
 	const deferredWarnings = [];
 	const warnLater = (...args) => deferredWarnings.push(args);
 
-	// --- Legacy compatibility layer ---
-	if (isLegacyShape(settings, arguments.length)) {
-		const normalized = normalizeLegacyShape(settings);
-		settings = normalized.settings;
-		options = normalized.options;
-		warnLater('Single-object plugin arg is deprecated. Use baseline(settings, options).');
-	}
-
 	// Validate configuration shape (non-fatal). Modules validate their own
 	// option slices; this covers the keys the composition root reads.
 	const parsedSettings = settingsSchema.safeParse(settings);
@@ -152,6 +139,9 @@ export default function baseline(settings = {}, options = {}) {
 			warnLater('options:', `${issue.path.join('.')}, ${issue.message}`);
 		}
 	}
+
+	// Baseline no longer loads `.env` itself.
+	const mode = resolveMode(options, process.env);
 
 	// Resolve state once, above the closure. Pure; no eleventyConfig.
 	const state = deriveBaselineState(settings, options, { mode });

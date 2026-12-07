@@ -27,6 +27,10 @@
  *
  * User-facing input. Each module reads its own slice from `state.options.<module>`.
  *
+ * @property {string} [mode]
+ * Falls back to ELEVENTY_ENV, then to the run mode: `production` for a
+ * build, `development` otherwise.
+ *
  * @property {boolean} [verbose]
  * Enables structured debug logging across modules.
  *
@@ -40,7 +44,8 @@
  * @property {boolean | { template?: boolean, inspectorDepth?: number }} [navigator]
  * Controls navigator tooling. Boolean shorthand activates the module and
  * the virtual debug page. Object form lets the page render flag and the
- * inspector depth be tuned independently. Defaults to true in dev mode.
+ * inspector depth be tuned independently. Defaults to true unless `mode`
+ * is `production`.
  *
  * @property {{ titleSeparator?: string, titleTemplate?: string, showGenerator?: boolean }} [head]
  * Head module options.

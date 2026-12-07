@@ -65,7 +65,7 @@ export const configSchema = z.object({
  * The `options` keys the composition root reads.
  *
  * Loose at the top, because `head` and `assets` are validated by the modules
- * that own them and the legacy aliases still arrive here through the shim.
+ * that own them.
  * `media.image` is the exception and is strict: unlike the other slices it
  * forwards nothing to a third party, so every key it accepts is a key Baseline
  * reads, and a misspelled one would otherwise do nothing in silence.
@@ -101,6 +101,7 @@ export const optionsSchema = z.looseObject({
 			dateModified: dateSourceList.optional()
 		})
 		.optional(),
+	mode: z.string().optional(),
 	verbose: z.boolean().optional(),
 	multilingual: z.boolean().optional(),
 	sitemap: z.boolean().optional(),

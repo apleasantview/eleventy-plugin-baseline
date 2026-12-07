@@ -152,10 +152,8 @@ describe('optionsSchema', () => {
 		expect(ok({ sitemap: 'true' })).toBe(false);
 	});
 
-	// Loose at the top: the legacy aliases still arrive through the shim, and
-	// head and assets are validated by the modules that own them.
+	// Loose at the top: head and assets are validated by the modules that own them.
 	it('lets unknown top-level keys through', () => {
-		expect(ok({ enableSitemapTemplate: true, assetsESBuild: {} })).toBe(true);
 		expect(ok({ head: { titleSeparator: ' | ' }, assets: { esbuild: { minify: true } } })).toBe(true);
 	});
 

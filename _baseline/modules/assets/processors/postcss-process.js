@@ -44,7 +44,7 @@ const log = createLogger('assets-postcss');
 const configRoot = process.cwd();
 let cachedConfig = null;
 
-async function getPostCSSConfig() {
+async function getPostCSSConfig(mode) {
 	if (cachedConfig) return cachedConfig;
 
 	try {
@@ -52,7 +52,7 @@ async function getPostCSSConfig() {
 		cachedConfig = await loadPostCSSConfig({}, configRoot);
 	} catch {
 		// If none is found, fall back to the bundled Baseline config to keep builds working.
-		const { plugins, ...options } = buildFallbackPostCSSConfig();
+		const { plugins, ...options } = buildFallbackPostCSSConfig(mode);
 		cachedConfig = { plugins, options };
 	}
 	return cachedConfig;
@@ -64,12 +64,13 @@ async function getPostCSSConfig() {
  * Config is cached for the lifetime of the process.
  *
  * @param {string} cssFilePath - Absolute path to the entry file.
+ * @param {string} [mode] - The resolved `options.mode`.
  * @returns {Promise<string>} Processed CSS text, or an error comment on failure.
  */
-export default async function assetsPostCSS(cssFilePath) {
+export default async function assetsPostCSS(cssFilePath, mode) {
 	try {
 		const cssContent = await fs.readFile(cssFilePath, 'utf8');
-		const { plugins, options } = await getPostCSSConfig();
+		const { plugins, options } = await getPostCSSConfig(mode);
 
 		const result = await postcss(plugins).process(cssContent, {
 			...options,

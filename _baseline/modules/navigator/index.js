@@ -58,7 +58,7 @@ const __dirname = path.dirname(__filename);
  * @param {Object} moduleContext.snapshots - Thunks: { contentMap, pageContext, seoGraph }.
  */
 export function navigatorCore(eleventyConfig, moduleContext) {
-	const { state, runtime, snapshots, log, env, isPrepass } = moduleContext;
+	const { state, runtime, snapshots, log, isPrepass } = moduleContext;
 	const { options } = state;
 
 	// Structural-only options check: log on mismatch, do not throw.
@@ -71,8 +71,7 @@ export function navigatorCore(eleventyConfig, moduleContext) {
 
 	// Boolean shorthand activates the virtual page; object form lets users tune.
 	const navigatorOpts = options.navigator && typeof options.navigator === 'object' ? options.navigator : {};
-	const renderTemplate =
-		navigatorOpts.template ?? (typeof options.navigator === 'boolean' ? options.navigator : env.mode === 'development');
+	const renderTemplate = typeof options.navigator === 'object' ? navigatorOpts.template : options.navigator;
 	const inspectorDepth = navigatorOpts.inspectorDepth ?? 4;
 
 	// Skipped in the pre-pass with the page that is its only reader. Three
